@@ -12,6 +12,7 @@ from numina_local import sha256_file
 from provision_gguf import validate_gguf
 
 HEX = re.compile(r"^[0-9a-f]{64}$")
+ALLOWED_SPDX_LICENSES = frozenset({"Apache-2.0"})
 
 def verify_lock(path):
     path=Path(path).resolve(strict=True)
@@ -21,6 +22,9 @@ def verify_lock(path):
     license_data=lock["license"]
     if not isinstance(license_data,dict) or not all(isinstance(license_data.get(k),str) and license_data[k].strip() for k in ("spdx_id","source_url","reviewed_by")):
         raise ValueError("reviewed license metadata required")
+    spdx_id = license_data["spdx_id"].strip()
+    if spdx_id not in ALLOWED_SPDX_LICENSES:
+        raise ValueError(f"unsupported license spdx_id {spdx_id!r}; Apache-2.0 required")
     verified={}
     for name in ("model","runtime"):
         item=lock[name]
