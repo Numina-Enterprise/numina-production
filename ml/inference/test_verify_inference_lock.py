@@ -21,13 +21,18 @@ class LockTests(unittest.TestCase):
           "schema_id":"numina.inference-lock.v1",
           "model":{"path":str(self.model),"sha256":hashlib.sha256(self.model.read_bytes()).hexdigest(),"source_url":"https://example.org/model"},
           "runtime":{"path":str(self.runtime),"sha256":hashlib.sha256(self.runtime.read_bytes()).hexdigest(),"source_url":"https://example.org/runtime"},
-          "license":{"spdx_id":"MIT","source_url":"https://example.org/license","reviewed_by":"fixture-only"}
+          "license":{"spdx_id":"Apache-2.0","source_url":"https://example.org/license","reviewed_by":"fixture-only"}
         }
     def check(self):
         self.lock.write_text(json.dumps(self.data))
         return verify_lock(self.lock)
     def test_valid_fixture_is_integrity_only(self):
         self.assertEqual(self.check()["status"],"INTEGRITY_VERIFIED_NOT_EXECUTED")
+    def test_non_apache_license_rejected(self):
+        for bad_spdx in ("MIT", "Llama-3.1-Community"):
+            self.data["license"]["spdx_id"]=bad_spdx
+            with self.assertRaisesRegex(ValueError,"Apache-2.0"):
+                self.check()
     def test_tampered_model_rejected(self):
         self.model.write_bytes(b"tampered")
         with self.assertRaisesRegex(ValueError,"model SHA-256"):
