@@ -6,11 +6,11 @@ import {fileURLToPath} from 'node:url';
 
 const root=new URL('../',import.meta.url);
 const workflowDirectory=new URL('.github/workflows/',root);
-const providerWorkflow=()=>readFileSync(new URL('verify-provider-observations.yml',workflowDirectory),'utf8');
+const providerWorkflow=()=>readFileSync(new URL('verify-provider-observations.yml',workflowDirectory),'utf8').replace(/\r\n/g,'\n');
 
 test('CI runner checker accepts the preserved execution substrates and singular NUMINA identity',()=>{
   const result=execFileSync(process.execPath,['scripts/check-runner-policy.mjs'],{cwd:fileURLToPath(root),encoding:'utf8'});
-  assert.match(result,/NUMINA runner policy verified: 44 preserved hosted declarations; self-hosted execution denied; future runners denied\./);
+  assert.match(result,/NUMINA runner policy verified: 44 preserved hosted declarations; 1 authorized new hosted declaration; self-hosted execution denied\./);
 });
 
 test('all external workflow dependencies satisfy the immutable action policy',()=>{
@@ -59,4 +59,3 @@ test('GitHub Release SHA-256 read-back gates trusted source release creation and
   assert.match(steps[trustedPublish],/publish-github-evidence\.mjs/);
   assert.match(steps[gate],/npm run build/);assert.match(steps[gate],/npm test/);assert.doesNotMatch(steps[gate],/continue-on-error|\|\|\s*true/,'Source verification must remain a failure gate');
 });
-

@@ -46,6 +46,7 @@ unlinkSync('dist/client/pricing.html');
 // out of dist/client; the Worker bundle above is still assembled from source.
 {
   const pageRefs=new Set();
+  pageRefs.add('checkout.js');
   for(const n of readdirSync('dist/client'))if(n.endsWith('.html'))for(const m of readFileSync('dist/client/'+n,'utf8').matchAll(/(?:src|href)="\/([^"#?]+\.js)"/g))pageRefs.add(m[1]);
   const pending=[...pageRefs];
   while(pending.length){const name=pending.pop();let text;try{text=readFileSync('dist/client/'+name,'utf8');}catch{continue;}
@@ -78,6 +79,17 @@ execFileSync(process.execPath,['scripts/source-alignment.mjs'],{stdio:'inherit'}
 // relative paths, never uploaded as assets) so local tools and tests can still read them.
 {
   const PUBLISHED_FILES=new Set(['robots.txt','sitemap.xml','_headers','_redirects','LICENSE.md','NOTICE.md','1317faaa99cf1272fa36ee6ba288abf2.txt','.well-known/assetlinks.json','.well-known/skott34-ed25519.pub.pem','.well-known/skott34-fn-dsa-1024.pub.json','.well-known/cc0-deed.en.html']);
+  for(const name of readdirSync('dist/client').filter(n=>n.endsWith('.html'))){
+    const text=readFileSync('dist/client/'+name,'utf8');
+    for(const match of text.matchAll(/(?:src|href)="\/([^"#?]+\.js)"/g))PUBLISHED_FILES.add(match[1]);
+  }
+  const pending=[...PUBLISHED_FILES].filter(name=>name.endsWith('.js'));
+  while(pending.length){
+    const name=pending.pop();
+    let text;
+    try{text=readFileSync('dist/client/'+name,'utf8');}catch{continue;}
+    for(const match of text.matchAll(/(?:import|from)\s*['"]\.\/([^'"]+\.js)['"]/g))if(!PUBLISHED_FILES.has(match[1])){PUBLISHED_FILES.add(match[1]);pending.push(match[1]);}
+  }
   const PUBLISHED_EXTENSIONS=/\.(html|css|png|jpe?g|svg|ico|webp)$/;
   const published=rel=>PUBLISHED_FILES.has(rel)||(!rel.includes('/')&&PUBLISHED_EXTENSIONS.test(rel));
   const walk=(rel='')=>readdirSync('dist/client'+(rel?'/'+rel:'')).flatMap(n=>{const r=rel?rel+'/'+n:n;return statSync('dist/client/'+r).isDirectory()?walk(r):[r];});

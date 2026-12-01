@@ -1,0 +1,4 @@
+main { max-width: 720px; margin: 5rem auto; padding: 0 1.3rem; }
+.checkout-panel { padding: 1.5rem; border: 1px solid #65718a; border-radius: 1rem; }
+.badge { display: inline-block; padding: .2rem .7rem; border: 1px solid #8d96a9; border-radius: 99px; }
+.actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.5rem; }

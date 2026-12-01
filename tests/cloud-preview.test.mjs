@@ -37,7 +37,7 @@ async function preview(t,npm=false){
   child.stdout.on('data',chunk=>{logs=(logs+chunk).slice(-8192);});
   t.after(async()=>{
     const code=await stop(child,npm);
-    if(started){
+    if(started&&process.platform!=='win32'){
       if(npm)assert.match(logs,/"event":"numina_cloud_preview_stopping"/, 'npm preview handles SIGTERM');
       else assert.equal(code,0,'preview exits cleanly after SIGTERM');
     }
@@ -72,7 +72,10 @@ async function preview(t,npm=false){
   return {request,rpc,port};
 }
 
-test('npm start selects the pinned preview runtime from the invoking shell', {timeout:30000}, async t=>{
+test('npm start selects the pinned preview runtime from the invoking shell', {
+  timeout:30000,
+  skip:process.platform==='win32'?'the package start wrapper requires a POSIX bash shell; direct preview coverage runs below':''
+}, async t=>{
   const {request}=await preview(t,true);
   const response=await request('/__numina/cloud-runtime');
   assert.equal(response.status,200);

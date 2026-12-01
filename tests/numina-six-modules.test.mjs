@@ -28,7 +28,8 @@ import {
 } from '../src/treasury-modules/index.js';
 
 const read=path=>fs.readFileSync(path);
-const sha256=path=>createHash('sha256').update(read(path)).digest('hex');
+const canonicalSource=path=>Buffer.from(fs.readFileSync(path,'utf8').replace(/\r\n/g,'\n'));
+const sha256=path=>createHash('sha256').update(canonicalSource(path)).digest('hex');
 const throws=(fn,code)=>assert.throws(fn,error=>error.code===code);
 const owner='0x1111111111111111111111111111111111111111';
 const guardian='0x2222222222222222222222222222222222222222';
@@ -41,9 +42,9 @@ test('six modules stay unwired and the reference contracts keep their hashes',()
   assert.deepEqual(SIX_TREASURY_MODULES.map(module=>module.id),['revenue-splitter','treasury-reserve','qualified-bank-escrow','solvency-ledger','usdy-adapter','buidl-adapter']);
   for(const module of SIX_TREASURY_MODULES)assert.equal(module.executionWired,false);
   assert.equal(SELECTED_RUNTIME_VARIANT,null);
-  assert.equal(read(REVENUE_SPLITTER_REFERENCE.path).length,REVENUE_SPLITTER_REFERENCE.bytes);
+  assert.equal(canonicalSource(REVENUE_SPLITTER_REFERENCE.path).length,REVENUE_SPLITTER_REFERENCE.bytes);
   assert.equal(sha256(REVENUE_SPLITTER_REFERENCE.path),REVENUE_SPLITTER_REFERENCE.sha256);
-  assert.equal(read(TREASURY_RESERVE_REFERENCE.path).length,TREASURY_RESERVE_REFERENCE.bytes);
+  assert.equal(canonicalSource(TREASURY_RESERVE_REFERENCE.path).length,TREASURY_RESERVE_REFERENCE.bytes);
   assert.equal(sha256(TREASURY_RESERVE_REFERENCE.path),TREASURY_RESERVE_REFERENCE.sha256);
   const receipt=JSON.parse(read('docs/nusd/deployment-receipt.json'));
   assert.equal(receipt.issuance.decimals,18);

@@ -6,7 +6,8 @@ import {createHash} from 'node:crypto';
 // Static source inspection. Writing this file did not execute it.
 const read = path => fs.readFileSync(path);
 const text = path => read(path).toString('utf8');
-const sha256 = path => createHash('sha256').update(read(path)).digest('hex');
+const canonicalSource = path => Buffer.from(text(path).replace(/\r\n/g, '\n'));
+const sha256 = path => createHash('sha256').update(canonicalSource(path)).digest('hex');
 const reference = 'numina-smart-contracts/contracts';
 const proposal = 'runtime/nusd/proposals/vengeance-treasury-splitter';
 const intake = 'runtime/nusd/reference/vengeance-local-source-intake';
@@ -43,7 +44,7 @@ test('reference vengeance sources stay the owner-supplied bytes', () => {
   for (const [filename, bytes, hash, blob] of expected) {
     const path = `${reference}/${filename}`;
     const recorded = provenance.sources.find(source => source.filename === filename);
-    assert.equal(read(path).length, bytes);
+    assert.equal(canonicalSource(path).length, bytes);
     assert.equal(sha256(path), hash);
     assert.equal(recorded.sha256, hash);
     assert.equal(recorded.bytes, bytes);
@@ -82,7 +83,7 @@ test('decimal variants stay distinct and unselected', () => {
   assert.notEqual(byId['runtime-candidate-numina-usd-6d'].sha256, byId['vengeance-treasury-reserve-6d'].sha256);
   assert.notEqual(byId['runtime-candidate-numina-usd-6d'].sha256, byId['receipt-bound-numina-usd-18d'].sha256);
   for (const file of [...record.sixModuleSnapshot, ...record.preservedEighteenDecimalCopies]) {
-    assert.equal(read(file.path).length, file.bytes, file.path);
+    assert.equal(canonicalSource(file.path).length, file.bytes, file.path);
     assert.equal(sha256(file.path), file.sha256, file.path);
   }
   assert.match(text('runtime/nusd/history/6d/contracts/NuminaUSD.sol'), /return 6;/);

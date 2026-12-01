@@ -69,12 +69,12 @@ These hashes record the existing cohesion checks. They are not additional protoc
     {
       "path": "scripts/source-alignment.mjs",
       "role": "alignment-check",
-      "sha256": "82f64c3c0df4ce97f0e55cfadf03c81a4cb4e8387ab49e835b80d9ba9cb17c5b"
+      "sha256": "1a4cd9124b9b36b57411bcaf3ce0943beaf2d4da8761ff871ff19b47189d2cbb"
     },
     {
       "path": "scripts/build.mjs",
       "role": "runs-alignment-check",
-      "sha256": "16e10a74ca2d2cdba9e9bd887707e77691d4908166ccf5d23eee9760fe65aff1"
+      "sha256": "d20af1d103b1666eb71cb0cac87f1a9273170f224ee6915ceddc4a539422ea8a"
     },
     {
       "path": "config/numina-release.v1.json",

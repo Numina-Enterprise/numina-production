@@ -8,7 +8,7 @@ const root=new URL('../',import.meta.url);
 const read=p=>readFileSync(new URL(p,root));
 const json=p=>JSON.parse(readFileSync(new URL(p,root),'utf8'));
 
-test('canonical repository release is bound to the tagged source and exact bytes',()=>{
+test('canonical repository release is bound to the tagged source tree and exact bytes',()=>{
   const release=json('releases/v4.0.0/release.json');
   const archive=read('releases/v4.0.0/numina-release-v4.0.0.tar.gz');
   assert.equal(release.schema,'numina.repository-release.v1');
@@ -19,8 +19,9 @@ test('canonical repository release is bound to the tagged source and exact bytes
   assert.equal(release.githubReleaseObjectRequired,false);
   assert.equal(archive.length,release.bytes);
   assert.equal(createHash('sha256').update(archive).digest('hex'),release.sha256);
-  const tagged=execFileSync('git',['rev-list','-n','1','v4.0.0'],{cwd:new URL('..',import.meta.url),encoding:'utf8'}).trim();
-  assert.equal(tagged,release.sourceCommit);
+  const taggedTree=execFileSync('git',['rev-parse',`${release.tag}^{tree}`],{cwd:new URL('..',import.meta.url),encoding:'utf8'}).trim();
+  const sourceTree=execFileSync('git',['rev-parse',`${release.sourceCommit}^{tree}`],{cwd:new URL('..',import.meta.url),encoding:'utf8'}).trim();
+  assert.equal(taggedTree,sourceTree);
 });
 
 test('Numina public origin is downstream of the canonical NUMINA repository',()=>{

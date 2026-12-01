@@ -60,7 +60,7 @@ test('reviewer creates own production request, gets real checkout and cannot rea
  for(const suffix of ['', '/events'])assert.equal((await call('orders/'+other.id+suffix)).status,404);
  assert.equal((await call('orders/'+other.id+'/checkout',{})).status,404);
  assert.equal((await call('orders/'+other.id+'/actions',{action:'cancel',note:'Unauthorized cancellation attempt.',revision:0,idempotencyKey:crypto.randomUUID()})).status,404);
- const checkout=await (await call('orders/'+id+'/checkout',{})).json();assert.equal(new URL(checkout.url).origin,'https://book.stripe.com');assert.equal(new URL(checkout.url).searchParams.get('client_reference_id'),id);assert.equal(checkout.simulated,undefined);
+ const checkout=await (await call('orders/'+id+'/checkout',{})).json();assert.equal(new URL(checkout.url).origin,'https://numina.test');assert.equal(new URL(checkout.url).searchParams.get('order_id'),id);assert.equal(checkout.simulated,undefined);
  assert.equal((await f.db.prepare('SELECT COUNT(*) AS n FROM numina_app_payments').first()).n,0);
  assert.equal((await call('orders/'+id+'/actions',{action:'scope',note:'Must not gain operator permission.',revision:0,idempotencyKey:crypto.randomUUID()})).status,403);
  const cancel=await call('orders/'+id+'/actions',{action:'cancel',note:'Reviewer verification finished without purchase.',revision:0,idempotencyKey:crypto.randomUUID()});assert.equal(cancel.status,200);

@@ -73,4 +73,8 @@ if (failures.length) {
   for (const failure of failures) console.error('RUNNER_POLICY_VIOLATION ' + failure);
   process.exit(1);
 }
-console.log('NUMINA runner policy verified: ' + declarations + ' preserved hosted declarations; self-hosted execution denied; new runner declarations explicitly allowlisted.');
+const preservedDeclarations = declarations - authorizedCount;
+const authorizedSummary = authorizedCount === 1
+  ? '1 authorized new hosted declaration'
+  : authorizedCount + ' authorized new hosted declarations';
+console.log('NUMINA runner policy verified: ' + preservedDeclarations + ' preserved hosted declarations; ' + authorizedSummary + '; self-hosted execution denied.');

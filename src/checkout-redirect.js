@@ -1,20 +1,29 @@
-// Stripe checkout retired from public Numina purchase flow.
-// Keep the endpoint name for backward compatibility with existing callers.
-// Never invoke a payment provider or accept card data through this route.
-// Return an explicit unavailable response; customers can request an invoice.
-export const CHECKOUT_PATH='/api/payments/v1/checkout';
+export const CHECKOUT_PATH = '/api/payments/v1/checkout';
+const SELF_HOSTED_OFFERINGS = new Set([
+  'diagnostic',
+  'audit',
+  'retainer',
+  'credits-10k',
+  'credits-100k',
+  'credits-1m'
+]);
 
-export async function checkoutRedirect() {
-  return new Response(JSON.stringify({
-    error:'PAYMENT_PROVIDER_UNAVAILABLE',
-    message:'Online payment is not available. Request a USD invoice through /checkout.',
-    checkout_path:'/checkout'
-  }), {
-    status:503,
-    headers:{
-      'content-type':'application/json; charset=utf-8',
-      'cache-control':'no-store',
-      'x-content-type-options':'nosniff'
-    }
+async function readOffering(req) {
+  const type = (req.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+  const raw = await req.text();
+  if (type === 'application/json') {
+    try { return JSON.parse(raw)?.offering || ''; } catch { return ''; }
+  }
+  return new URLSearchParams(raw).get('offering') || '';
+}
+
+export async function checkoutRedirect(req) {
+  const offering = await readOffering(req);
+  const target = SELF_HOSTED_OFFERINGS.has(offering)
+    ? `/checkout?offering=${encodeURIComponent(offering)}`
+    : '/checkout';
+  return new Response(null, {
+    status: 303,
+    headers: { location: target, 'cache-control': 'no-store' }
   });
 }

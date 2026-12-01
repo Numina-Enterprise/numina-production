@@ -81,10 +81,9 @@ export async function appHttp(req,env){
   if(operation==='checkout'&&req.method==='POST'){
    if(actor.id!==row.owner_subject)appFail('CUSTOMER_CHECKOUT_ONLY',403);
    if(APP_OFFERS[row.service]?.requestOnly)appFail('NUSD_NOT_ACTIVATED',409);
-   if(!env.NUMINA_STRIPE_WEBHOOK_SECRET)appFail('PAYMENT_CONFIRMATION_UNAVAILABLE',503);
    const payment=await appOrderPayment(env.DB,row.id);if(!['submitted','scoped'].includes(row.status)||payment.status!=='unconfirmed')appFail('CHECKOUT_REVIEW_REQUIRED',409);
    if(row.country!=='US'&&row.status!=='scoped')appFail('COUNTRY_REVIEW_REQUIRED',409);
-   const target=new URL(APP_OFFERS[row.service].url);target.searchParams.set('client_reference_id',row.id);return appResponse({url:target.href,orderId:row.id});
+   const target=new URL(APP_OFFERS[row.service].url,url.origin);target.searchParams.set('order_id',row.id);return appResponse({url:target.href,orderId:row.id});
   }
   if(operation==='actions'&&req.method==='POST'){
    const body=await appBody(req),hash=await appDigest(JSON.stringify(body));const old=await env.DB.prepare('SELECT command_hash FROM numina_service_order_events WHERE order_id=? AND actor=? AND mutation_id=?').bind(row.id,actor.id,body?.idempotencyKey||'').first();if(old){if(old.command_hash!==hash)appFail('IDEMPOTENCY_CONFLICT',409);return appResponse({order:await appOrderView(env.DB,row,actor),replayed:true});}
