@@ -898,7 +898,7 @@
     {
       "name": "dist/server/index.js",
       "digest": {
-        "sha256": "450e4863ef1aee87f258f72ed70779579242281efdfaefca208d88906d40b7e0"
+        "sha256": "d1b9122e6c875e0833612a285cc80aea237c9f007ca4fa17775888711e597fdd"
       }
     }
   ],
@@ -910,12 +910,12 @@
     "builder": {
       "id": "local"
     },
-    "timestamp": "2026-12-02T06:00:55.858Z",
+    "timestamp": "2026-12-02T06:15:55.839Z",
     "sourceTree": {
       "algorithm": "sha256(git ls-tree -r --full-tree HEAD, excluding statement, envelope and release-evidence/pubkeys/)",
-      "sha256": "2409e358ca73ece435611266ea973a156001b4a97394f19fd5477cf47a10f2d3",
-      "gitCommit": "c8227ec984d82ff5531cfdd54d5a432448e57309",
-      "gitTree": "5b067c6e43c18101be11e2dee4d2ad0260380816"
+      "sha256": "289850b6b79eb63c7391ab61d1a4fd425985a278080d3df3071cc6d6010ee758",
+      "gitCommit": "f7f3cf2c5407f31070a7c0f5a96664f03067ecbc",
+      "gitTree": "5f2594dc8c846c48e29d530c8b91d172156edc5e"
     },
     "subjectRoots": [
       "dist/client",
