@@ -49,12 +49,14 @@ test('old control plane remains reachable as a local compatibility view',async()
   assert.match(html,/return_to=%2Fcontrol/);
 });
 
-test('packaged institutional homepage and Frontier runtime preserve their distinct roles',()=>{
+test('packaged homepage includes the NN/LLM program while Frontier runtime preserves its distinct role',()=>{
   const home=readFileSync(new URL('../dist/client/index.html',import.meta.url),'utf8');
   const frontier=readFileSync(new URL('../private-pages/frontier.html',import.meta.url),'utf8');
   const control=readFileSync(new URL('../private-pages/control.html',import.meta.url),'utf8');
-  assert.match(home,/href="\/enterprise[.]css"/);
-  assert.match(home,/class="service-pane"/);
+  assert.match(home,/href="\/theme[.]css"/);
+  assert.match(home,/href="\/services#pricing"/);
+  assert.match(home,/Five phases, one direction/);
+  assert.doesNotMatch(home,/href="\/enterprise[.]css"/);
   assert.match(frontier,/frontier-ui[.]js/);
   assert.match(frontier,/href="\/build"/);
   const build=readFileSync(new URL('../private-pages/build.html',import.meta.url),'utf8');

@@ -7,9 +7,8 @@ const routes=['/app','/frontier','/nn-llm','/master-spec','/economy','/services'
 const minimalRoutes=['/services','/labs'];
 const minimalNavPages=new Set(['checkout-cancel.html','checkout-success.html']);
 const headerlessPages=new Set(['checkout.html']);
-const institutionalPages=new Set(['index.html','government.html','financial-institutions.html','partners.html','developers.html','trust.html','uk-eu.html','mena.html','apac.html','contact.html']);
+const institutionalPages=new Set(['government.html','financial-institutions.html','partners.html','developers.html','trust.html','uk-eu.html','mena.html','apac.html','contact.html']);
 const institutionalRoutes=['/government','/financial-institutions','/partners','/developers','/trust','/nn-llm','/master-spec','/contact'];
-const indexRoutes=['/government','/financial-institutions','/partners','/developers','/trust','/nn-llm','/master-spec','/kotts-law','/contact'];
 
 test('every website page shares the Numina design and complete primary navigation',()=>{
   for(const file of readdirSync(new URL('../public/',import.meta.url)).filter(name=>name.endsWith('.html'))){
@@ -20,7 +19,7 @@ test('every website page shares the Numina design and complete primary navigatio
       assert.match(html,/href="\/enterprise.css"/,file);
       const nav=header.match(/<nav[^>]*aria-label="Main navigation"[^>]*>(.*?)<\/nav>/s)?.[1];
       assert.ok(nav,file+' Main navigation');
-      assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),file==='index.html'?indexRoutes:institutionalRoutes,file);
+      assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),institutionalRoutes,file);
       assert.ok([...nav.matchAll(/aria-current="page"/g)].length<=1,file);
       assert.doesNotMatch(html,/<nav[^>]*aria-label="Mobile navigation"/,file);
       assert.doesNotMatch(html,/<a[^>]*href="(?:https:\/\/(?:www\.)?numinalabs.xyz)?\/pricing(?:["#?])/);
@@ -38,9 +37,12 @@ test('every website page shares the Numina design and complete primary navigatio
     }
     assert.doesNotMatch(html,/<a[^>]*href="(?:https:\/\/(?:www\.)?numinalabs.xyz)?\/pricing(?:["#?])/);
   }
-  assert.notEqual(read('index.html'),read('frontier.html'));
-  assert.match(read('index.html'),/class="service-pane"/);
-  assert.match(read('index.html'),/Engineering the Next Generation/);
+  const home=read('index.html');
+  assert.notEqual(home,read('frontier.html'));
+  assert.match(home,/href="\/theme\.css"/);
+  assert.match(home,/href="\/services#pricing"/);
+  assert.doesNotMatch(home,/href="\/enterprise\.css"/);
+  for(const heading of ['The neural-network research program.','An independent language-intelligence platform.','Cryptographically governed intelligence.','Verifiable economic infrastructure.','Five phases, one direction.'])assert.ok(home.includes(heading),heading);
   for(const name of readdirSync(new URL('../public/',import.meta.url)).filter(n=>n.endsWith('.html'))){
     const html=read(name);
     // NUSD/treasury content and links to /economy, /blockchain, /app and /control are
