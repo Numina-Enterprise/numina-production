@@ -134,6 +134,18 @@ test('pinned cloud preview serves the generated Worker without private services'
     assert.equal((await head.arrayBuffer()).byteLength,0);
   });
 
+  await t.test('public workspace directory receives its manifest without exposing private preparation records',async()=>{
+    const response=await request('/workspaces.json');
+    assert.equal(response.status,200);
+    const manifest=await response.json();
+    assert.equal(manifest.schema,'numina.workspaces.v1');
+    assert.equal(manifest.workspaces.length,105);
+    for(const path of ['/deployment-readiness-inputs.json','/wallet-signing-review.json']){
+      const privateRecord=await request(path);
+      assert.equal(privateRecord.status,404,path);
+    }
+  });
+
   await t.test('private runtime and control reads remain unavailable and writes are rejected',async()=>{
     for(const path of ['/readyz','/v1/status','/api/control/v1/state','/api/control/v2/treasury']){
       const response=await request(path);assert.equal(response.status,503,path);
