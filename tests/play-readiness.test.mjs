@@ -16,7 +16,7 @@ test('published control and release records bind the same security document and 
   const release=JSON.parse(readFileSync(resolve(root,'dist/private-downloads/downloads/release.json')));
   assert.deepEqual(release.security,alignment.security);
   assert.equal(release.security.sha256,digest('dist/private-downloads/downloads/Numina-Security.md'));
-  assert.equal(release.security.surfacesSha256,digest('dist/private-downloads/security-surfaces.json'));
+  assert.equal(release.security.surfacesSha256,digest('dist/client/security-surfaces.json'));
   assert.equal(release.security.sha256,digest('docs/Numina-Security.md'));
   assert.equal(release.security.surfacesSha256,digest('public/security-surfaces.json'));
   const response=await worker.fetch(new Request('https://numina.test/api/control/v2/manifest'),{NUMINA_TELEMETRY_LOGS:'false'});

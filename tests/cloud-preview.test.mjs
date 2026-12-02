@@ -146,6 +146,19 @@ test('pinned cloud preview serves the generated Worker without private services'
     }
   });
 
+  await t.test('public Connections page receives its source-declared inventory',async()=>{
+    const response=await request('/api/connections/v1/manifest');
+    assert.equal(response.status,200);
+    assert.equal(response.headers.get('Cache-Control'),'no-store');
+    const manifest=await response.json();
+    assert.equal(manifest.schema,'numina.security-surfaces.v1');
+    assert.equal(manifest.classification,'source_declared_surface_inventory_not_live_connection_attestation');
+    assert.equal(manifest.surfaces.length,21);
+    const inventory=await request('/security-surfaces.json');
+    assert.equal(inventory.status,200);
+    assert.deepEqual(await inventory.json(),manifest);
+  });
+
   await t.test('private runtime and control reads remain unavailable and writes are rejected',async()=>{
     for(const path of ['/readyz','/v1/status','/api/control/v1/state','/api/control/v2/treasury']){
       const response=await request(path);assert.equal(response.status,503,path);

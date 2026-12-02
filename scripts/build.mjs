@@ -80,6 +80,7 @@ execFileSync(process.execPath,['scripts/source-alignment.mjs'],{stdio:'inherit'}
 {
   const PUBLISHED_FILES=new Set(['robots.txt','sitemap.xml','_headers','_redirects','LICENSE.md','NOTICE.md','1317faaa99cf1272fa36ee6ba288abf2.txt','.well-known/assetlinks.json','.well-known/skott34-ed25519.pub.pem','.well-known/skott34-fn-dsa-1024.pub.json','.well-known/cc0-deed.en.html']);
   PUBLISHED_FILES.add('workspaces.json');
+  PUBLISHED_FILES.add('security-surfaces.json');
   for(const name of readdirSync('dist/client').filter(n=>n.endsWith('.html'))){
     const text=readFileSync('dist/client/'+name,'utf8');
     for(const match of text.matchAll(/(?:src|href)="\/([^"#?]+\.js)"/g))PUBLISHED_FILES.add(match[1]);
