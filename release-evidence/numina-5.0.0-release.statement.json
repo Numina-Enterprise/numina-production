@@ -896,6 +896,12 @@
       }
     },
     {
+      "name": "dist/client/workspaces.json",
+      "digest": {
+        "sha256": "b933fb0efc56c4b5f83e9fbc1c3a8e62f8850e6cb5be752b94fd4afeeaf5355e"
+      }
+    },
+    {
       "name": "dist/server/index.js",
       "digest": {
         "sha256": "c5e2daa0d321ebb6d80e0c188b648fa8866d98a4ad24b46032d0329834f74063"
@@ -910,12 +916,12 @@
     "builder": {
       "id": "local"
     },
-    "timestamp": "2026-12-01T19:06:38.861Z",
+    "timestamp": "2026-12-02T05:10:48.870Z",
     "sourceTree": {
       "algorithm": "sha256(git ls-tree -r --full-tree HEAD, excluding statement, envelope and release-evidence/pubkeys/)",
-      "sha256": "40bf07a23e66d7f5be977f895818fc174801c78046bd302e2afa93c09e161ef7",
-      "gitCommit": "8f556207c693ff54d668b29c9882558354c76491",
-      "gitTree": "343bd5cfea54681aba39e3864a2ef403bd5c7996"
+      "sha256": "50149243ef47387274443ad6cc58f64bfe5785adab8923ac6c53d9216eda18f4",
+      "gitCommit": "351e13eef2128674c3c3a2abc94956de9b8f9533",
+      "gitTree": "22b7360801414f3e4f9724f05822d8b16ea3d89d"
     },
     "subjectRoots": [
       "dist/client",
