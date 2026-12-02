@@ -49,6 +49,7 @@ export function connectorResourceReachable(hostname,path){
 }
 export function publicGateBlocks(hostname,path){
  if(!(isPublicSiteHost(hostname)||isEdgeAliasHost(hostname)||isCloudRunHost(hostname))||PUBLIC_ALLOWED_PATHS.includes(path)||controlBackendAllows(hostname,path)||connectorResourceReachable(hostname,path))return false;
+ if(isPublicSiteHost(hostname)&&path==='/api/connections/v1/manifest')return false;
  return path==='/mcp'||path.startsWith('/mcp/')||path==='/downloads'||PUBLIC_BLOCKED_PREFIXES.some(prefix=>prefix!=='/mcp'&&path.startsWith(prefix));
 }
 export const PRIVATE_NOTICE_JSON=Object.freeze({error:'private',message:'This endpoint is private and available on request or on the local network only.',contact:'https://www.numinalabs.xyz/contact'});

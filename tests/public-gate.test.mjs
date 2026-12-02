@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import worker,{PUBLIC_BLOCKED_PREFIXES,PUBLIC_ALLOWED_PATHS,PRIVATE_NOTICE_JSON,publicGateBlocks} from '../src/worker.js';
 
-const BLOCKED_SAMPLES=['/mcp','/mcp/tools','/api/control/v1/state','/api/control/v1/treasury','/api/control/v2/discovery-mcp','/api/control/v2/head','/api/control/v2/keys','/.well-known/agent-card.json','/.well-known/mcp.json','/.well-known/mcp/server.json','/.well-known/oauth-authorization-server','/.well-known/openid-configuration','/api/treasury/v1/model','/api/financial/v1/manifest','/api/financial/v1/receipts','/api/nusd/v1/status','/api/ops/v1/telemetry','/api/ops/v1/quantum/measure','/api/app/v1/requests','/api/reviewer/v1/session','/api/connections/v1/manifest','/api/core/v1.8/manifest','/api/v0.1/anything','/downloads','/downloads/Numina-1500T-Approval-Handoff.zip','/downloads/nusd/mint-receipt.json','/v1/status','/v1/evidence/revoke','/v1/release/manifest','/v2/network/status','/v3/release/manifest','/v4/release/manifest','/v5/release/manifest'];
+const BLOCKED_SAMPLES=['/mcp','/mcp/tools','/api/control/v1/state','/api/control/v1/treasury','/api/control/v2/discovery-mcp','/api/control/v2/head','/api/control/v2/keys','/.well-known/agent-card.json','/.well-known/mcp.json','/.well-known/mcp/server.json','/.well-known/oauth-authorization-server','/.well-known/openid-configuration','/api/treasury/v1/model','/api/financial/v1/manifest','/api/financial/v1/receipts','/api/nusd/v1/status','/api/ops/v1/telemetry','/api/ops/v1/quantum/measure','/api/app/v1/requests','/api/reviewer/v1/session','/api/connections/v1/manifest/other','/api/core/v1.8/manifest','/api/v0.1/anything','/downloads','/downloads/Numina-1500T-Approval-Handoff.zip','/downloads/nusd/mint-receipt.json','/v1/status','/v1/evidence/revoke','/v1/release/manifest','/v2/network/status','/v3/release/manifest','/v4/release/manifest','/v5/release/manifest'];
 const HOSTS=['numinalabs.xyz','www.numinalabs.xyz'];
+const CONNECTION_REGISTRY=JSON.parse(readFileSync(new URL('../public/security-surfaces.json',import.meta.url),'utf8'));
 function assetsSpy(){const calls=[];return {calls,fetch(req){calls.push(new URL(req.url).pathname);return new Response('asset:'+new URL(req.url).pathname,{status:new URL(req.url).pathname.startsWith('/admin')?404:200});}};}
 
 test('every blocked prefix is covered by a sample path',()=>{
@@ -34,6 +36,22 @@ test('public hosts answer every private route with the 403 private notice and le
     }
   }
   const head=await worker.fetch(new Request('https://numinalabs.xyz/mcp',{method:'HEAD'}),{ASSETS:assetsSpy()});assert.equal(head.status,403);assert.equal(await head.text(),'');
+});
+
+test('public connections page can read only its packaged inventory on canonical site hosts',async()=>{
+  for(const host of HOSTS){
+    const assets={fetch(req){assert.equal(new URL(req.url).pathname,'/security-surfaces.json');assert.equal(req.headers.has('cookie'),false);return Response.json(CONNECTION_REGISTRY);}};
+    const response=await worker.fetch(new Request('https://'+host+'/api/connections/v1/manifest'),{ASSETS:assets,NUMINA_TELEMETRY_LOGS:'false'});
+    assert.equal(response.status,200);
+    assert.equal(response.headers.get('Cache-Control'),'no-store');
+    assert.deepEqual(await response.json(),CONNECTION_REGISTRY);
+    assert.equal((await worker.fetch(new Request('https://'+host+'/api/connections/v1/manifest?url=https://other.test'),{ASSETS:assets,NUMINA_TELEMETRY_LOGS:'false'})).status,400);
+    assert.equal((await worker.fetch(new Request('https://'+host+'/api/connections/v1/manifest',{method:'POST'}),{ASSETS:assets,NUMINA_TELEMETRY_LOGS:'false'})).status,405);
+  }
+  for(const host of ['numina-production.skott34.workers.dev','preview.numina.workers.dev','numina.run.app']){
+    const response=await worker.fetch(new Request('https://'+host+'/api/connections/v1/manifest'),{ASSETS:assetsSpy(),NUMINA_TELEMETRY_LOGS:'false'});
+    assert.equal(response.status,403,host);
+  }
 });
 
 test('public hosts keep readyz, robots, favicon and Android asset links, and have no /admin',async()=>{
