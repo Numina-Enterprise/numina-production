@@ -602,6 +602,12 @@
       }
     },
     {
+      "name": "dist/client/security-surfaces.json",
+      "digest": {
+        "sha256": "92b695cd3dbc3187737ce35b6489ac876cece1c51cf3aedd81e49d6ede4ef853"
+      }
+    },
+    {
       "name": "dist/client/security.html",
       "digest": {
         "sha256": "a6c8a3b039e479a2acdf6122bfd3bcdd4554dd5c11c9c1ef0dd29dae6ff01e4a"
@@ -916,12 +922,12 @@
     "builder": {
       "id": "local"
     },
-    "timestamp": "2026-12-02T05:27:39.619Z",
+    "timestamp": "2026-12-02T05:33:15.231Z",
     "sourceTree": {
       "algorithm": "sha256(git ls-tree -r --full-tree HEAD, excluding statement, envelope and release-evidence/pubkeys/)",
-      "sha256": "1661ce53a9d1247f09c80b6963e4626410c95bbdb1f0a245804a1dd7200415b7",
-      "gitCommit": "a9d2be699851a7d21d3eb192bfb181b66057f1a9",
-      "gitTree": "65a45cede253d6a8d0583f65804d4b05f9813964"
+      "sha256": "fb3bb2460944fea52000dd07ecb91260f6e136621b8e3093b07c31c080e148eb",
+      "gitCommit": "568c4d87b44147738ad2e889bc328f2422d0ed67",
+      "gitTree": "566b313ccb8c07665cdefaba6e2dd1b74420e777"
     },
     "subjectRoots": [
       "dist/client",
