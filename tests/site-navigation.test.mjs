@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,readdirSync} from 'node:fs';
+import {existsSync,readFileSync,readdirSync} from 'node:fs';
 import worker from '../src/worker.js';
 const read=path=>readFileSync(new URL('../public/'+path,import.meta.url),'utf8');
 const routes=['/app','/frontier','/nn-llm','/master-spec','/economy','/services','/integrations','/build','/control','/labs'];
@@ -79,4 +79,28 @@ test('the public build includes the app manifest and its referenced icons',()=>{
     assert.ok(icon.src.startsWith('/'),icon.src);
     assert.ok(readFileSync(new URL('../dist/client'+icon.src,import.meta.url)).length>0,icon.src);
   }
+});
+
+test('current Numina OS pages identify version 5 and mark older packages as archived',()=>{
+  const app=readFileSync(new URL('../dist/client/app.html',import.meta.url),'utf8');
+  const frontier=readFileSync(new URL('../dist/client/frontier.html',import.meta.url),'utf8');
+  const integrations=readFileSync(new URL('../dist/client/integrations.html',import.meta.url),'utf8');
+  const manifest=JSON.parse(readFileSync(new URL('../dist/client/app.webmanifest',import.meta.url),'utf8'));
+  assert.match(app,/<title>Numina OS 5/);
+  assert.match(app,/NUMINA OS 5\.0/);
+  assert.doesNotMatch(app,/Numina OS 4(?:\.0)?/);
+  assert.equal(manifest.name,'Numina OS 5 — One connected operating system');
+  assert.match(frontier,/NUMINA OS \/ 5\.0/);
+  assert.match(frontier,/archived Android 4\.0\.0 package/);
+  assert.match(integrations,/current Numina OS 5 web app/);
+  assert.match(integrations,/Archived integration kit 4\.0\.0/);
+  assert.match(integrations,/legacy native clients, not the current Numina OS 5 web app/);
+});
+
+test('Kotts Law is not included in public pages, redirects, or the sitemap',()=>{
+  assert.equal(existsSync(new URL('../dist/client/kotts-law.html',import.meta.url)),false);
+  assert.equal(existsSync(new URL('../dist/client/draft-kott-numina-pair-binding-03.txt',import.meta.url)),false);
+  assert.equal(existsSync(new URL('../dist/client/downloads/numina-kotts-law.md',import.meta.url)),false);
+  assert.doesNotMatch(read('sitemap.xml'),/kotts-law/i);
+  assert.doesNotMatch(read('_redirects'),/kotts-law/i);
 });
