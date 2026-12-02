@@ -916,12 +916,12 @@
     "builder": {
       "id": "local"
     },
-    "timestamp": "2026-12-02T05:10:48.870Z",
+    "timestamp": "2026-12-02T05:13:29.858Z",
     "sourceTree": {
       "algorithm": "sha256(git ls-tree -r --full-tree HEAD, excluding statement, envelope and release-evidence/pubkeys/)",
-      "sha256": "50149243ef47387274443ad6cc58f64bfe5785adab8923ac6c53d9216eda18f4",
-      "gitCommit": "351e13eef2128674c3c3a2abc94956de9b8f9533",
-      "gitTree": "22b7360801414f3e4f9724f05822d8b16ea3d89d"
+      "sha256": "5567db316a25ba73d1162a3b3e4c06bf6b1065ead39adb26aa0bb57e722e0304",
+      "gitCommit": "e53d65694a5abcb80cc2b3d0710e481fc1e9e7f1",
+      "gitTree": "8bd8b0502c788d0e15954d52cc8d8ce79820b9fd"
     },
     "subjectRoots": [
       "dist/client",
