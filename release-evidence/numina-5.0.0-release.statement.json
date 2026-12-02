@@ -94,7 +94,7 @@
     {
       "name": "dist/client/app.html",
       "digest": {
-        "sha256": "8b12b7d12f34dc7d8341a9363fffad03864fc0c2463114b030d5d19b9b409ef0"
+        "sha256": "e21126d6dae0823522a20392676fa43181eddddafb54146442516fdf32b83fc8"
       }
     },
     {
@@ -112,7 +112,7 @@
     {
       "name": "dist/client/blockchain.html",
       "digest": {
-        "sha256": "9ac5c2d31e8ed1e9da27ed7a612ba7d2c4e239e5983900cdabab1f327e845c16"
+        "sha256": "014f724373c72ccf7cbc53db3983f64de39272dbfd7f87b7372ad2c1d7ea992f"
       }
     },
     {
@@ -220,7 +220,7 @@
     {
       "name": "dist/client/control.html",
       "digest": {
-        "sha256": "a11eeccd482f25d29a1596db4851e1426797cf6234adb4f852a80886d7afb86f"
+        "sha256": "d79cef28935c65af53ad407fbfabad2a14533a9375b951fc0e20122e2ea6ecc1"
       }
     },
     {
@@ -280,7 +280,7 @@
     {
       "name": "dist/client/economy.html",
       "digest": {
-        "sha256": "9f54c289e37923a03c675de77c3c36825b9da7c428af6121477fe18e16f7cca7"
+        "sha256": "821ba9f2818c4bf00ca1f0580bde2fbadebeeb5a9a3ee5c063bad600c2beeea1"
       }
     },
     {
@@ -328,7 +328,7 @@
     {
       "name": "dist/client/financial-services.html",
       "digest": {
-        "sha256": "bf262e28dc141df873b31feff960073816790796ebeb56d8272be75014d75caa"
+        "sha256": "94a9dfefdb80a7617f6c1e9f218484569e8c256fdd565fb2ced5e90e44d8e36f"
       }
     },
     {
@@ -358,7 +358,7 @@
     {
       "name": "dist/client/frontier.html",
       "digest": {
-        "sha256": "6c3580779c49cfa64d5ee2f2c97ff094b992a59f968cb5531958ef63f68031b3"
+        "sha256": "c14b890df3b7f2a4ac58b795a1a2f40f298ec15d57c5910395bec3018931d5c2"
       }
     },
     {
@@ -382,7 +382,7 @@
     {
       "name": "dist/client/index.html",
       "digest": {
-        "sha256": "9ff64617de242fcf517ab0cb9ad74fd8538b1a946e48c91f7f6d8a4a61207897"
+        "sha256": "a7f18b1b130c9fa226cfaa7c384738ffc74f7e8cef30c97dc9e88601eb640f12"
       }
     },
     {
@@ -538,7 +538,7 @@
     {
       "name": "dist/client/redemption.html",
       "digest": {
-        "sha256": "810a53fb7c66e25d00f2a2146e236ed8014bc8797f8e62c2660a999de5ca000a"
+        "sha256": "60897fae4b460bc110df4bd174f1a692ee7da2075d16baa0cd220690bad993a4"
       }
     },
     {
@@ -706,7 +706,7 @@
     {
       "name": "dist/client/transfer-receipts.html",
       "digest": {
-        "sha256": "14ad23833deb33cb6dee8b66bba4a1f26e4b5a7980ac7280dc600d0a18f64913"
+        "sha256": "35e250444e3f55b79e079a495713cd03aa773d341670b5180551b3488637cc63"
       }
     },
     {
@@ -743,18 +743,6 @@
       "name": "dist/client/treasury-connection-model.js",
       "digest": {
         "sha256": "08086df26a06d8932778fbe48b1305d8b827f717b28237f1e4c23379a3ef0b34"
-      }
-    },
-    {
-      "name": "dist/client/treasury-connection.css",
-      "digest": {
-        "sha256": "05176a27d7cf6b4d5baf43dc89f0c67606d2464cafc623078b07ba026886c5c4"
-      }
-    },
-    {
-      "name": "dist/client/treasury-connection.js",
-      "digest": {
-        "sha256": "5b7bc482526234587b2f3311580d14e6b7501b491d3048b37156c6fba17e1ac9"
       }
     },
     {
@@ -814,7 +802,7 @@
     {
       "name": "dist/client/treasury.html",
       "digest": {
-        "sha256": "ad57d0a20e7502c98076a13ac612fd36b944af1501cb66379d27fb496bb7d886"
+        "sha256": "d5dc4304a77d676504103ae8ade99b475eb4f519119dc901a5689274dfe5e3a4"
       }
     },
     {
@@ -922,12 +910,12 @@
     "builder": {
       "id": "local"
     },
-    "timestamp": "2026-12-02T05:33:15.231Z",
+    "timestamp": "2026-12-02T06:00:55.858Z",
     "sourceTree": {
       "algorithm": "sha256(git ls-tree -r --full-tree HEAD, excluding statement, envelope and release-evidence/pubkeys/)",
-      "sha256": "fb3bb2460944fea52000dd07ecb91260f6e136621b8e3093b07c31c080e148eb",
-      "gitCommit": "568c4d87b44147738ad2e889bc328f2422d0ed67",
-      "gitTree": "566b313ccb8c07665cdefaba6e2dd1b74420e777"
+      "sha256": "2409e358ca73ece435611266ea973a156001b4a97394f19fd5477cf47a10f2d3",
+      "gitCommit": "c8227ec984d82ff5531cfdd54d5a432448e57309",
+      "gitTree": "5b067c6e43c18101be11e2dee4d2ad0260380816"
     },
     "subjectRoots": [
       "dist/client",
