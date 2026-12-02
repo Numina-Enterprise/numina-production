@@ -130,7 +130,7 @@ export default {
    // Retired public test surfaces stay closed even if an environment is misconfigured.
    if(path.startsWith('/api/v0.1/')||['/api/core/v1.8/eac/verify','/api/core/v1.8/stability/assess'].includes(path))return finish(response({error:'REFERENCE_RUNTIME_RETIRED',message:'Use the production workspace, internal controls or release documentation.',workspace:'/app',documentation:'/core'},410));
    if(path.startsWith('/api/control/v2/')||path==='/.well-known/agent-card.json'||MCP_PROTECTED_RESOURCE_PATHS.includes(path))return finish(await frontierHttp(req,env));
-   if(['/frontier','/frontier/','/control-room','/control-room/'].includes(path)){if(!['GET','HEAD'].includes(req.method))return finish(response({error:'METHOD_NOT_ALLOWED'},405,{Allow:'GET, HEAD'}));return finish(await env.ASSETS.fetch(new Request(new URL('/frontier.html',req.url),req)));}
+   if(['/frontier','/frontier/','/control-room','/control-room/'].includes(path)){if(!['GET','HEAD'].includes(req.method))return finish(response({error:'METHOD_NOT_ALLOWED'},405,{Allow:'GET, HEAD'}));return finish(await env.ASSETS.fetch(new Request(new URL('/frontier',req.url),req)));}
    if(path.startsWith('/api/app/v1/'))return finish(await appHttp(req,env));
    if(['/platform','/platform/','/platform.html'].includes(path))return finish(new Response(null,{status:308,headers:{Location:'/app'}}));
    if(['/pricing','/pricing/','/pricing.html'].includes(path)){

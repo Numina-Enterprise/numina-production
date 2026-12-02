@@ -89,6 +89,22 @@ test('encoded traversal, empty segments and unexpected methods never reach asset
   assert.equal((await trace.json()).error,'METHOD_NOT_ALLOWED');
 });
 
+test('frontier aliases use the canonical extensionless asset path',async()=>{
+  const calls=[];
+  const assets={async fetch(req){
+    const path=new URL(req.url).pathname;calls.push(path);
+    if(path==='/frontier.html')return new Response(null,{status:301,headers:{Location:'/frontier'}});
+    if(path==='/frontier')return new Response('frontier page',{status:200});
+    return new Response(null,{status:404});
+  }};
+  for(const path of ['/frontier','/frontier/','/control-room','/control-room/']){
+    const response=await worker.fetch(new Request('https://numinalabs.xyz'+path),{...env,ASSETS:assets});
+    assert.equal(response.status,200,path);
+    assert.equal(await response.text(),'frontier page');
+  }
+  assert.deepEqual(calls,Array(4).fill('/frontier'));
+});
+
 test('sensitive files are not stored by shared caches and failures omit internal errors',async()=>{
   const assets=assetsSpy();
   const manifest=await worker.fetch(new Request('https://numina.test/final-build.json'),{...env,ASSETS:assets});
