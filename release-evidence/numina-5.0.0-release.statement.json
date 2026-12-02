@@ -74,6 +74,24 @@
       }
     },
     {
+      "name": "dist/client/app-icon-192.png",
+      "digest": {
+        "sha256": "e5cb20d7a1e828ddce541f2ac252fc4362a3ee8c0b2abf1ee0bcdcdc236206b9"
+      }
+    },
+    {
+      "name": "dist/client/app-icon-512.png",
+      "digest": {
+        "sha256": "47ba5aa331ad8e672d501a3530b8c9d5f0068442c6cdfeb99e6e7ad61f6a61e3"
+      }
+    },
+    {
+      "name": "dist/client/app-icon.svg",
+      "digest": {
+        "sha256": "9392bd83b6fe68187bd6fa7cab575119dbbd6217ea2bb8bccda5e22eb4aae97e"
+      }
+    },
+    {
       "name": "dist/client/app-install.js",
       "digest": {
         "sha256": "df3e866b19ca35a83063970ec8e5d4eb72f19a3054e53ee4bceac47ac4c2aa3c"
@@ -95,6 +113,12 @@
       "name": "dist/client/app.html",
       "digest": {
         "sha256": "e21126d6dae0823522a20392676fa43181eddddafb54146442516fdf32b83fc8"
+      }
+    },
+    {
+      "name": "dist/client/app.webmanifest",
+      "digest": {
+        "sha256": "06c574ff34ccd80ef5446148feb2e056591228a03a941dda95679b845f7d73a6"
       }
     },
     {
@@ -910,12 +934,12 @@
     "builder": {
       "id": "local"
     },
-    "timestamp": "2026-12-02T06:15:55.839Z",
+    "timestamp": "2026-12-02T06:25:15.205Z",
     "sourceTree": {
       "algorithm": "sha256(git ls-tree -r --full-tree HEAD, excluding statement, envelope and release-evidence/pubkeys/)",
-      "sha256": "289850b6b79eb63c7391ab61d1a4fd425985a278080d3df3071cc6d6010ee758",
-      "gitCommit": "f7f3cf2c5407f31070a7c0f5a96664f03067ecbc",
-      "gitTree": "5f2594dc8c846c48e29d530c8b91d172156edc5e"
+      "sha256": "24a0ef9e465d53138417730e942365c2af1e28d13ffdc0bff818beaaf562c532",
+      "gitCommit": "055c4922b45d6dd1f3883cdb485dde535a6c5167",
+      "gitTree": "1db8fe16570ee2acbc872e3b005dfdc37d646b6d"
     },
     "subjectRoots": [
       "dist/client",
