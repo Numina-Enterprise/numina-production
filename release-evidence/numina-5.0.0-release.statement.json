@@ -52,7 +52,7 @@
     {
       "name": "dist/client/_redirects",
       "digest": {
-        "sha256": "36a9de188deb8afd89c4660b1dd9af9fbbae0a43eb84811b8bff878fb6fbaa09"
+        "sha256": "ac2ed674d5fc8d85892d1a0ccbea52338c798575e0f648be5b16777aa8778fab"
       }
     },
     {
@@ -112,13 +112,13 @@
     {
       "name": "dist/client/app.html",
       "digest": {
-        "sha256": "e21126d6dae0823522a20392676fa43181eddddafb54146442516fdf32b83fc8"
+        "sha256": "9f098ef60c081a4c9c1a0be38b43b9ee6f2974b1f38b151c746344e2018808ea"
       }
     },
     {
       "name": "dist/client/app.webmanifest",
       "digest": {
-        "sha256": "06c574ff34ccd80ef5446148feb2e056591228a03a941dda95679b845f7d73a6"
+        "sha256": "5015baf08c143df6476d4454cfda0d5baf7c5a822ff5d5484e845df5a3c266db"
       }
     },
     {
@@ -382,7 +382,7 @@
     {
       "name": "dist/client/frontier.html",
       "digest": {
-        "sha256": "c14b890df3b7f2a4ac58b795a1a2f40f298ec15d57c5910395bec3018931d5c2"
+        "sha256": "f83fb8bcd123d09ffe5f6dbef7c95c2339b8dac4cd6ac2e8a9974d249628283e"
       }
     },
     {
@@ -412,13 +412,7 @@
     {
       "name": "dist/client/integrations.html",
       "digest": {
-        "sha256": "155cea04d0c176fb9a1515ba37b322c7ad8960a78e0832b88357236be7cf69f3"
-      }
-    },
-    {
-      "name": "dist/client/kotts-law.html",
-      "digest": {
-        "sha256": "9135cdaea934fee318cb04b927cd7f9c61d00445d93fbc78d6018a59fd552735"
+        "sha256": "7b3817c072b99b7dc4acd4fb6801ea8b6090866b9fc8df84332648d05456b74f"
       }
     },
     {
@@ -658,7 +652,7 @@
     {
       "name": "dist/client/sitemap.xml",
       "digest": {
-        "sha256": "671f19a5cd036aa78c2cccf56e89cd6253fdfaffa85f48cc1dffd85e1260d26f"
+        "sha256": "01f0c1cd3c251837ec85b1c6a0993a2d2e199a95e6d3272cc92e985b5d333827"
       }
     },
     {
@@ -934,12 +928,12 @@
     "builder": {
       "id": "local"
     },
-    "timestamp": "2026-12-02T06:25:15.205Z",
+    "timestamp": "2026-12-02T06:35:28.543Z",
     "sourceTree": {
       "algorithm": "sha256(git ls-tree -r --full-tree HEAD, excluding statement, envelope and release-evidence/pubkeys/)",
-      "sha256": "24a0ef9e465d53138417730e942365c2af1e28d13ffdc0bff818beaaf562c532",
-      "gitCommit": "055c4922b45d6dd1f3883cdb485dde535a6c5167",
-      "gitTree": "1db8fe16570ee2acbc872e3b005dfdc37d646b6d"
+      "sha256": "7d58029799a17f97552d2dd1dda590baa4aa1e4a2e358279c5be2853a7678fb2",
+      "gitCommit": "56f3a3fd0efd816db3ca33cf19cf77038674a222",
+      "gitTree": "f89fd4e8de50a9bffb3b00d80a75ecbb1aee2439"
     },
     "subjectRoots": [
       "dist/client",
