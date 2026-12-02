@@ -74,7 +74,7 @@ These hashes record the existing cohesion checks. They are not additional protoc
     {
       "path": "scripts/build.mjs",
       "role": "runs-alignment-check",
-      "sha256": "0baccabe80a6c8140f58931d9de3c47065d0a5957caf122230f9ef0991a0dbed"
+      "sha256": "a171f9e7c1b96f0084c76892a3685bc6723165e283a31cf0a7a5703ea62c4015"
     },
     {
       "path": "config/numina-release.v1.json",

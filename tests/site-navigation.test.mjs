@@ -71,3 +71,12 @@ test('old pricing addresses preserve query parameters and direct readers to the 
   const write=await worker.fetch(new Request('https://numina.test/pricing',{method:'POST',body:'unrelated data'}),{});
   assert.equal(write.status,405);assert.equal(write.headers.get('Location'),null);
 });
+
+test('the public build includes the app manifest and its referenced icons',()=>{
+  const manifest=JSON.parse(readFileSync(new URL('../dist/client/app.webmanifest',import.meta.url),'utf8'));
+  assert.equal(manifest.start_url,'/app');
+  for(const icon of manifest.icons){
+    assert.ok(icon.src.startsWith('/'),icon.src);
+    assert.ok(readFileSync(new URL('../dist/client'+icon.src,import.meta.url)).length>0,icon.src);
+  }
+});

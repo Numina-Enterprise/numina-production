@@ -92,12 +92,12 @@ execFileSync(process.execPath,['scripts/source-alignment.mjs'],{stdio:'inherit'}
     try{text=readFileSync('dist/client/'+name,'utf8');}catch{continue;}
     for(const match of text.matchAll(/(?:import|from)\s*['"]\.\/([^'"]+\.js)['"]/g))if(!PUBLISHED_FILES.has(match[1])){PUBLISHED_FILES.add(match[1]);pending.push(match[1]);}
   }
-  const PUBLISHED_EXTENSIONS=/\.(html|css|png|jpe?g|svg|ico|webp)$/;
+  const PUBLISHED_EXTENSIONS=/\.(html|css|png|jpe?g|svg|ico|webp|webmanifest)$/;
   const published=rel=>PUBLISHED_FILES.has(rel)||(!rel.includes('/')&&PUBLISHED_EXTENSIONS.test(rel));
   const walk=(rel='')=>readdirSync('dist/client'+(rel?'/'+rel:'')).flatMap(n=>{const r=rel?rel+'/'+n:n;return statSync('dist/client/'+r).isDirectory()?walk(r):[r];});
   for(const rel of walk())if(!published(rel)){const to='dist/private-downloads/'+rel;mkdirSync(to.slice(0,to.lastIndexOf('/')),{recursive:true});renameSync('dist/client/'+rel,to);}
   // Styles and images that no published page or stylesheet references are not published either.
-  const pages=readdirSync('dist/client').filter(n=>/\.(html|css)$/.test(n)).map(n=>[n,readFileSync('dist/client/'+n,'utf8')]);
+  const pages=readdirSync('dist/client').filter(n=>/\.(html|css|webmanifest)$/.test(n)).map(n=>[n,readFileSync('dist/client/'+n,'utf8')]);
   for(const n of readdirSync('dist/client'))if(/\.(css|png|jpe?g|svg|webp)$/.test(n)&&n!=='favicon.svg'&&!pages.some(([page,text])=>page!==n&&text.includes(n)))renameSync('dist/client/'+n,'dist/private-downloads/'+n);
   const prune=dir=>{for(const n of readdirSync(dir)){const p=dir+'/'+n;if(statSync(p).isDirectory()){prune(p);if(!readdirSync(p).length)rmdirSync(p);}}};prune('dist/client');
 }
