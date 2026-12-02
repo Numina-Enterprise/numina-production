@@ -1,0 +1,13 @@
+# Numina Labs
+
+SK Consulting LLC operates Numina Labs in Chesterfield, Missouri. Samuel J. Kott is its founder.
+
+- Services: https://numinalabs.xyz/services
+- Technology: https://numinalabs.xyz/technology
+- Research: https://numinalabs.xyz/research
+- About: https://numinalabs.xyz/about
+- Contact: https://numinalabs.xyz/contact
+
+## Evidence and limitations
+
+Use https://numinalabs.xyz/master-spec for the distinction between verified evidence, implementations awaiting verification, proposals and research. The dated Bell results at https://numinalabs.xyz/#evidence include provisional measurements. Commercial inquiries are handled directly through the contact page.

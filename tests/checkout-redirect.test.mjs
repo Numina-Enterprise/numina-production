@@ -4,15 +4,13 @@ import { readFileSync } from 'node:fs';
 import { checkoutRedirect, CHECKOUT_PATH } from '../src/checkout-redirect.js';
 
 test('public purchase pages do not send customers to retired Stripe URLs', () => {
-  for (const page of ['index.html','services.html','checkout.html','checkout-success.html','checkout-cancel.html']) {
-    const html=readFileSync(new URL('../public/'+page, import.meta.url),'utf8');
-    assert.doesNotMatch(html,/https?:\\/\\/(?:book|buy|checkout)\\.stripe\\.com/i,page);
+  for (const page of ['index','services','checkout','contact','checkout-success','checkout-cancel']) {
+    const html = readFileSync(new URL('../public/' + page + '.html', import.meta.url), 'utf8');
+    assert.doesNotMatch(html, /https?:\/\/(?:book|buy|checkout)\.stripe\.com/i, page);
+    if (['index','services','checkout'].includes(page)) {
+      assert.match(html, /href="\/contact"/, page);
+    }
   }
-  const index=readFileSync(new URL('../public/index.html',import.meta.url),'utf8');
-  const services=readFileSync(new URL('../public/services.html',import.meta.url),'utf8');
-  assert.match(index,/href="\\/checkout\\?offering=diagnostic"/);
-  assert.match(services,/href="\\/checkout\\?offering=audit"/);
-  assert.doesNotMatch(services,/action="\\/api\\/payments\\/v1\\/checkout"/);
 });
 
 test('retired checkout handler cannot contact a payment provider', async () => {
@@ -33,7 +31,7 @@ test('retired checkout handler cannot contact a payment provider', async () => {
 
 test('invoice request page explicitly does not claim to process USD',()=>{
   const html=readFileSync(new URL('../public/checkout.html',import.meta.url),'utf8');
-  assert.match(html,/Payment processing is not active/);
-  assert.match(html,/No payment is taken|no payment is taken/);
+  assert.match(html,/payment processing is unavailable/i);
+  assert.match(html,/collects no payment/i);
   assert.doesNotMatch(html,/<input[^>]+(?:card|cvc|account-number)/i);
 });
