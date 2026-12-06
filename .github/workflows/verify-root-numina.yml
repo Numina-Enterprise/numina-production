@@ -22,10 +22,55 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
+      - name: Verify runner network prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          for host in github.com api.github.com nodejs.org registry.npmjs.org; do
+            echo "::group::DNS $host"
+            getent ahosts "$host" >/dev/null
+            echo "PASS system DNS: $host"
+            echo "::endgroup::"
+          done
+          for url in https://github.com/ https://api.github.com/ https://nodejs.org/dist/v26.13.0/SHASUMS256.txt https://registry.npmjs.org/; do
+            curl --fail --silent --show-error --location --proto '=https' --connect-timeout 10 --max-time 30 --output /dev/null "$url"
+            echo "PASS HTTPS: $url"
+          done
+          python3 - <<'PY'
+          import socket, struct
+          query = struct.pack("!HHHHHH", 12345, 0x0100, 1, 0, 0, 0) + b"\x06github\x03com\x00" + struct.pack("!HH", 1, 1)
+          for host in ("1.1.1.1", "8.8.8.8"):
+              for kind in (socket.SOCK_DGRAM, socket.SOCK_STREAM):
+                  protocol = "UDP" if kind == socket.SOCK_DGRAM else "TCP"
+                  try:
+                      with socket.socket(socket.AF_INET, kind) as s:
+                          s.settimeout(3)
+                          s.connect((host, 53))
+                          if kind == socket.SOCK_DGRAM:
+                              s.send(query)
+                              response = s.recv(4096)
+                          else:
+                              s.sendall(struct.pack("!H", len(query)) + query)
+                              with s.makefile("rb") as f:
+                                  size = struct.unpack("!H", f.read(2))[0]
+                                  response = f.read(size)
+                          if len(response) < 12 or response[:2] != query[:2] or not response[2] & 128 or response[3] & 15:
+                              raise ValueError("invalid or unsuccessful DNS reply")
+                          print(f"PASS direct DNS {host}:53 {protocol}")
+                  except (OSError, ValueError, struct.error) as exc:
+                      print(f"::warning::Direct public DNS {host}:53 {protocol} unavailable: {exc}")
+          PY
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
+      - name: Verify full checkout integrity
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse --is-shallow-repository)" = false
+          git fsck --full --no-dangling
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version-file: '.nvmrc'
@@ -72,5 +117,9 @@ jobs:
           python scripts/package-rc27.py "$RUNNER_TEMP/numina-rc27-${GITHUB_RUN_ID}"
       - name: Validate application build
         run: npm run build
+      - name: Run root regression suite
+        run: npm test
       - name: Validate exact distribution artifact pins
         run: node scripts/sync-application-release-pin.mjs
+      - name: Verify signed release provenance
+        run: npm run release:verify
