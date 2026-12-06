@@ -1,0 +1,4097 @@
+{
+  "schema": "numina.agent-context-inventory.v1",
+  "baselineCommit": "2d5d72de34caa5fbc8b7cee7b3ab14c434210b8f",
+  "treeSha": "19b2559b5c69fdcccc8a292d1513b795e215b0c7",
+  "treeEntries": 4905,
+  "truncated": false,
+  "coverage": "Markdown, Cursor/agent/skill/rule paths plus two explicitly identified non-Markdown instruction candidates; semantic review still required; do not delete archival, legal, signed, or public reference files solely from this inventory.",
+  "files": [
+    {
+      "path": ".agents/rules/genai-engineering-standards.md",
+      "bytes": 3036,
+      "blob": "ff4525efd25b20b641ad3e2a0f0697453c10d2a5",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/rules/mesh-router-architecture.md",
+      "bytes": 1428,
+      "blob": "b307bbea600c651289557d2efff4083b6096f3bc",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [
+        "numina-doc-alignment/.agents/rules/mesh-router-architecture.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/rules/numina-provenance.md",
+      "bytes": 1621,
+      "blob": "ad463643e041b354771b4ce661544c01c61da969",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/rules/numina-zero-trust-contract.md",
+      "bytes": 1743,
+      "blob": "30e3f971acc7cc063ba5eac51df88059eb40cf31",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/rules/security-coexistence.md",
+      "bytes": 865,
+      "blob": "bde5000b64d46b3ca6eecb1b21a09a8d74e9da8d",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/skills/genai-software-engineering/SKILL.md",
+      "bytes": 6078,
+      "blob": "097f1e815f1544340b1d8ee4d4d859ecd698a2d3",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/skills/numina-verification-suite/SKILL.md",
+      "bytes": 3002,
+      "blob": "37f9a4b158de87af9a1facae0d26405536a5e682",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/skills/provenance-signer-pipeline/SKILL.md",
+      "bytes": 2524,
+      "blob": "761a033439f24005c909e754f23fe0d41074c9f7",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/skills/tailscale-zero-trust/SKILL.md",
+      "bytes": 2086,
+      "blob": "4ca68c26d1ce0f0c683a70dba14cb1404f2ae80d",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/ORIGINAL_REQUEST.md",
+      "bytes": 12528,
+      "blob": "2e1e4392689b71d43536864dc1f6da2525c5fa8d",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/auditor_m2_1/BRIEFING.md",
+      "bytes": 2677,
+      "blob": "42bf7e38bfe921caa60eab0bda9763c6378503f7",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/auditor_m2_1/DISPATCH.md",
+      "bytes": 2824,
+      "blob": "85ff80453bdc07381c62a24cd90fc7bae0602b2e",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/auditor_m2_1/handoff.md",
+      "bytes": 13789,
+      "blob": "a7941c8f2e1fe927310c8c69e77134889f393358",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/auditor_m2_1/progress.md",
+      "bytes": 765,
+      "blob": "78f3ce7c31c03b4638a9766b01d8b66042316a88",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/challenger_m2_1/BRIEFING.md",
+      "bytes": 3144,
+      "blob": "f9bd1c55ee87e91a784d880b770ada665c56da58",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/challenger_m2_1/DISPATCH.md",
+      "bytes": 2329,
+      "blob": "c967c4c7ccf9c9deafd7f1d3cf072d00b0def9bf",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/challenger_m2_1/handoff.md",
+      "bytes": 11806,
+      "blob": "fd8371cbeef93b7ef1d1bca75f9a3e6109fa9a69",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/challenger_m2_1/progress.md",
+      "bytes": 964,
+      "blob": "557a72405e9fe67786279064b64b2af0d7451da0",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/challenger_m2_2/BRIEFING.md",
+      "bytes": 3619,
+      "blob": "b362b11135cfa7ad59c5a38db8c2c1e5b3708428",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/challenger_m2_2/DISPATCH.md",
+      "bytes": 2543,
+      "blob": "122a408bc895cd5aa55514d8cd3ea8142b57f176",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/challenger_m2_2/handoff.md",
+      "bytes": 15326,
+      "blob": "6a91a1d868995a93fc22528c04d171303c9b6c81",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/challenger_m2_2/progress.md",
+      "bytes": 722,
+      "blob": "06c7c4cfdad221e41091d4cffb0a8629a6ba868e",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/explorer_m2_survey_1/BRIEFING.md",
+      "bytes": 2596,
+      "blob": "78f9ba331ce23bd2661bb8eb461fd86ed457ae6e",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/explorer_m2_survey_1/DISPATCH.md",
+      "bytes": 1999,
+      "blob": "bd5fe8d96e05448fa7600ca11d974bf60e6a3ffb",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/explorer_m2_survey_1/handoff.md",
+      "bytes": 15375,
+      "blob": "a9186fdf0b2c7700103dba0168cb1a82e2d3b506",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/explorer_m2_survey_1/progress.md",
+      "bytes": 1070,
+      "blob": "167a288a35428d1e944474da93775a53f47221cd",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/explorer_m2_survey_3/BRIEFING.md",
+      "bytes": 2796,
+      "blob": "213c6f49a421b40e141ba316edb3d5359b2b1369",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/explorer_m2_survey_3/DISPATCH.md",
+      "bytes": 1999,
+      "blob": "88af99e3ea9f357a7f3f2e1265870b72b9079ade",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/explorer_m2_survey_3/handoff.md",
+      "bytes": 25201,
+      "blob": "6a840402f8caad17ab44fa7d084b0deae7d9c152",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/explorer_m2_survey_3/progress.md",
+      "bytes": 1590,
+      "blob": "53a72404a0c4b9fdf5b6326116183f300a42b9bd",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/explorer_m3_survey_1/BRIEFING.md",
+      "bytes": 1621,
+      "blob": "c18dc73b564f4878fa189cca9b9caf2a96917bc1",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/explorer_m3_survey_1/DISPATCH.md",
+      "bytes": 1934,
+      "blob": "110e2fc217a00500d789c04a8227aadaaff649f8",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/explorer_m3_survey_1/plan.md",
+      "bytes": 133,
+      "blob": "51f4a25d3e7ed38d6728bdb6dbddb49f2cc07d51",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/explorer_m3_survey_1/progress.md",
+      "bytes": 520,
+      "blob": "c6fa1046d07f4fe384546657ed41dd1842898647",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/explorer_m3_survey_3/plan.md",
+      "bytes": 121,
+      "blob": "f3c198d30afa66dfe6674e2438e5286a3f8b0154",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/explorer_survey_1/BRIEFING.md",
+      "bytes": 1567,
+      "blob": "943392f0834cf1b90382aefe86596ac3b53f8f1c",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/explorer_survey_1/DISPATCH.md",
+      "bytes": 2854,
+      "blob": "d29bd54b08f8e8f70ef84464e2cd8a1368ca1962",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/explorer_survey_1/handoff.md",
+      "bytes": 4632,
+      "blob": "fc0130b9aaea7870fee0f5fcf67c34f0e1efa402",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/explorer_survey_1/progress.md",
+      "bytes": 533,
+      "blob": "9a85e30e0a9648b2d517fade22d56aec703b84c6",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/explorer_survey_2/BRIEFING.md",
+      "bytes": 1765,
+      "blob": "21ba5e7999d1b08f9edeec0ae7b6780387ba7beb",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/explorer_survey_2/DISPATCH.md",
+      "bytes": 3090,
+      "blob": "2159cba5445d54ccda2706277272314167399711",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/explorer_survey_2/handoff.md",
+      "bytes": 4493,
+      "blob": "93978efea64e23082c18eaea43178f558ce70226",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/explorer_survey_2/progress.md",
+      "bytes": 592,
+      "blob": "0c7939bc156eb4ad3592ea8a31b3b8d04e77b02c",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/interviewer/prompt_draft.md",
+      "bytes": 3088,
+      "blob": "90b89acd448d334a2e5093852305455825d7defa",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/orchestrator_1/BRIEFING.md",
+      "bytes": 4853,
+      "blob": "4432856dad553e820df436cd91406b8d22822b37",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/orchestrator_1/DISPATCH.md",
+      "bytes": 4206,
+      "blob": "ea9fe204e437353ec760d6be348d20a06f9b6dc9",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/orchestrator_1/progress.md",
+      "bytes": 438,
+      "blob": "a81c006e80555cde1415583ba43cef5ce2b6974a",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/orchestrator_2/BRIEFING.md",
+      "bytes": 1911,
+      "blob": "a0fd6bd09c4eb9f26ed708d1132418fb68e6e480",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/orchestrator_2/DISPATCH.md",
+      "bytes": 3015,
+      "blob": "6815230cfc71f7b5d2cd823943839f28363501de",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/orchestrator_2/progress.md",
+      "bytes": 881,
+      "blob": "91223467114bcff1f8990ab9c8e8764f5c9ec067",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/orchestrator_m2_1/BRIEFING.md",
+      "bytes": 6432,
+      "blob": "54008921f9b90d5886469244334d5472c5a08eac",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/orchestrator_m2_1/DISPATCH.md",
+      "bytes": 4058,
+      "blob": "e32577e16bbfbf97046bc9187614b43247190c98",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/orchestrator_m2_1/GATE_STATUS.md",
+      "bytes": 521,
+      "blob": "45d0154533b6384651664738d05699240026d356",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/orchestrator_m2_1/SCOPE.md",
+      "bytes": 3025,
+      "blob": "02f54bd1f46535fcc48625fb10201244ac51c8d3",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/orchestrator_m2_1/handoff.md",
+      "bytes": 9440,
+      "blob": "1739fda0e7eb0670f25f347373d8e795ade1e3c7",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/orchestrator_m2_1/progress.md",
+      "bytes": 1574,
+      "blob": "16e05673aceaa967583bf8709ad5ed6b3284a573",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/orchestrator_m3_1/BRIEFING.md",
+      "bytes": 4064,
+      "blob": "d8459061ee2d7130e2b202be15f9db368eef7502",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/orchestrator_m3_1/DISPATCH.md",
+      "bytes": 2969,
+      "blob": "053153aef0b2eb08e729c6919c860b030d4a55f6",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/orchestrator_m3_1/plan.md",
+      "bytes": 47,
+      "blob": "375e4e2eb274c314a7b1c9810b19073e0c4cea11",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/orchestrator_m3_1/progress.md",
+      "bytes": 673,
+      "blob": "761d8817dca9a248c855d2c3846413ead19caa27",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/reviewer_m2_1/BRIEFING.md",
+      "bytes": 3790,
+      "blob": "41697fbc026258d399fa413fe80de9415f46c775",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/reviewer_m2_1/DISPATCH.md",
+      "bytes": 2683,
+      "blob": "36fbdb79ab857c25312879f8b3aad2353c9a1c36",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/reviewer_m2_1/handoff.md",
+      "bytes": 15272,
+      "blob": "42c2d2f9c906cb108008f93a0cb95b7a3762e69f",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/reviewer_m2_1/progress.md",
+      "bytes": 476,
+      "blob": "c8a583bc6949f0324839e7538f4270f1ebea636e",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/reviewer_m2_2/BRIEFING.md",
+      "bytes": 4136,
+      "blob": "172fde712cb88518326fea0525d0e0b8722a2408",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/reviewer_m2_2/DISPATCH.md",
+      "bytes": 2390,
+      "blob": "8c6262e5a47a73f6cbd4bdda5fa6759b8d380c92",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/reviewer_m2_2/handoff.md",
+      "bytes": 16587,
+      "blob": "2cb5a5110eb362f60ceef2b3591d0f5c1229a956",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/reviewer_m2_2/progress.md",
+      "bytes": 461,
+      "blob": "c67824b2a9aff29db90bb0b3b5f19b6adf30c179",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/sentinel/BRIEFING.md",
+      "bytes": 4833,
+      "blob": "c4a86576899ef6951dedf14b5586d3ca46d13870",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/sentinel/handoff.md",
+      "bytes": 3702,
+      "blob": "39b438608047af10f251b090482e8bc8b2cd7ade",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/spec_miner_m2_survey_2/BRIEFING.md",
+      "bytes": 2666,
+      "blob": "1aedb686862a205d3a106fdb05dfc1ea64cbfed1",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/spec_miner_m2_survey_2/DISPATCH.md",
+      "bytes": 2449,
+      "blob": "e8c5d39145f191e289ab04cccf75718db7c5f14f",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/spec_miner_m2_survey_2/handoff.md",
+      "bytes": 29170,
+      "blob": "5259a38ea0265d3af290ab46621bde93c8700bdd",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/spec_miner_m2_survey_2/progress.md",
+      "bytes": 1003,
+      "blob": "e040b238aefa34e7b6b1152112a50a1b0056d472",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/spec_miner_m3_survey_2/plan.md",
+      "bytes": 157,
+      "blob": "43b89ebdd26fc59c12ee563753af29551fda1885",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/spec_miner_survey_3/BRIEFING.md",
+      "bytes": 3056,
+      "blob": "84408f12353f69797670bedb9c3c83a6e2c2c950",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/spec_miner_survey_3/DISPATCH.md",
+      "bytes": 4150,
+      "blob": "29f1ac41879520d442948e6f6c7285b348c200cb",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/spec_miner_survey_3/handoff.md",
+      "bytes": 7339,
+      "blob": "cf04c13890a13ae8b93f8dc2d399b4600f571552",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/spec_miner_survey_3/inspect_encodings.ps1",
+      "bytes": 1334,
+      "blob": "7da5f96191399aefbb6f43fcd1423f0226d821ec",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/spec_miner_survey_3/progress.md",
+      "bytes": 1165,
+      "blob": "370b5333820acdf7120ca132316d5f7c7c65dd97",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/victory_auditor_m2_1/BRIEFING.md",
+      "bytes": 2941,
+      "blob": "2210875f7564bdba232c5bdcda60fccf26928f1c",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/victory_auditor_m2_1/DISPATCH.md",
+      "bytes": 1306,
+      "blob": "4385a35eda594bee957f2bc8e21ddca440c90a49",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/victory_auditor_m2_1/handoff.md",
+      "bytes": 10049,
+      "blob": "2616a2283bc3cbb32c05985240918ea79887b1fd",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/victory_auditor_m2_1/progress.md",
+      "bytes": 169,
+      "blob": "cc28e77402527092ab1354cd084b148b0615d80f",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/worker_m2_1/BRIEFING.md",
+      "bytes": 5435,
+      "blob": "90a237adbe264f773261c3ac6d98757e9981acff",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/worker_m2_1/DISPATCH.md",
+      "bytes": 5919,
+      "blob": "d6e850bfa72bf986aa0d259931b7cbe540a06468",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/worker_m2_1/handoff.md",
+      "bytes": 13358,
+      "blob": "94bb1f8a870e88f1d21e31db1104579d1a33041e",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".agents/teamwork/worker_m2_1/progress.md",
+      "bytes": 740,
+      "blob": "08e754907660fbac5bb7b78a88cd1068893e0b61",
+      "scope": "historical-agent-handoff-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".cursor/rules/singularity-coordination-model.mdc",
+      "bytes": 259,
+      "blob": "21c29398b0afbf352fc8f958a8aa7c963e308eaf",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".github/agents/agentic-workflows.md",
+      "bytes": 16223,
+      "blob": "e70a1904cd517d9113ac00f3d63af80d3cbb2e13",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": ".github/workflows/daily-repo-status.md",
+      "bytes": 1735,
+      "blob": "8cd26edde6f77f53c11fbedda2db4f84f71424f4",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 70692,
+      "blob": "51f9aaa93b96e8c27ce5608402e70d0e042c4eda",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 552,
+      "blob": "0fb5bbb1e01c294cf2404b1c94799a8dc727dff3",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "FRONTIER.md",
+      "bytes": 3214,
+      "blob": "cbfc098dadece7c8320717656733bb72c4b9c16a",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "GEMINI.md",
+      "bytes": 2390,
+      "blob": "893adfeb5177e5743116cab571375c2293451f0b",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [
+        "numina-doc-alignment/GEMINI.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "LICENSE.md",
+      "bytes": 1503,
+      "blob": "ddb06613cfdcb12afb9c19e897d3a9b73498639a",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "docs/LICENSE.md",
+        "docs/contracts/LICENSE.md",
+        "integrations/codex/numina/LICENSE.md",
+        "integrations/numina/LICENSE.md",
+        "mobile/android/LICENSE.md",
+        "mobile/ios/LICENSE.md",
+        "public/LICENSE.md",
+        "runtime/nusd/LICENSE.md",
+        "runtime/nusd/development/LICENSE.md",
+        "runtime/vercel-production/LICENSE.md",
+        "runtime/vercel-production/public/downloads/LICENSE.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "LOCAL-ADMIN.md",
+      "bytes": 1801,
+      "blob": "bef9533d1d237a58c7a3da32327b05637a4e72b6",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "NATIVE-TREASURY.md",
+      "bytes": 12135,
+      "blob": "0c0833a0e807e5cc47b6f176715b4067666b2940",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "NOTICE.md",
+      "bytes": 2515,
+      "blob": "84834737e8894a410738bd46a648825e8dd70943",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "docs/NOTICE.md",
+        "docs/contracts/NOTICE.md",
+        "integrations/codex/numina/NOTICE.md",
+        "integrations/numina/NOTICE.md",
+        "mobile/android/NOTICE.md",
+        "mobile/ios/NOTICE.md",
+        "public/NOTICE.md",
+        "runtime/nusd/NOTICE.md",
+        "runtime/nusd/development/NOTICE.md",
+        "runtime/vercel-production/NOTICE.md",
+        "runtime/vercel-production/public/downloads/NOTICE.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "NUMINA_ORGANIZATION_AND_AUDIT_REPORT.md",
+      "bytes": 4402,
+      "blob": "09280b472a8cc7d9ed9e0fbb1ab5035512723ec2",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "ORG_PROFILE_README.md",
+      "bytes": 2902,
+      "blob": "c8900944510b551aaac724659b41efa91060954e",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "OWNERSHIP.md",
+      "bytes": 1767,
+      "blob": "d573418fb2dbabfa4a43f29e5c575deaaaf51b84",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "docs/OWNERSHIP.md",
+        "docs/contracts/OWNERSHIP.md",
+        "integrations/codex/numina/OWNERSHIP.md",
+        "integrations/numina/OWNERSHIP.md",
+        "mobile/android/OWNERSHIP.md",
+        "mobile/ios/OWNERSHIP.md",
+        "public/OWNERSHIP.md",
+        "runtime/nusd/OWNERSHIP.md",
+        "runtime/vercel-production/OWNERSHIP.md",
+        "runtime/vercel-production/public/downloads/OWNERSHIP.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "RC26-ALIGNMENT.md",
+      "bytes": 5687,
+      "blob": "6351e998fe64b77e4e5a3b4c6769fbf538037e85",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7506,
+      "blob": "2a8efe32c9819053404a39b33db3c025de6b238d",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 723,
+      "blob": "7739a74284ab9197e7aad42308a3ffaa3faff7e5",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "VICTORY_CERTIFICATE.md",
+      "bytes": 4798,
+      "blob": "25d6d415366ba8d48db9f2438d03031266313027",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "numina-doc-alignment/VICTORY_CERTIFICATE.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "archive/numina-builder/23a223bcbd3818eb2fc685ea2580b6e5a7dfdf03/LICENSE.md",
+      "bytes": 1205,
+      "blob": "0bdeb015e0240bc4c9967568287901a7df03073d",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "archive/numina-builder/23a223bcbd3818eb2fc685ea2580b6e5a7dfdf03/OWNERSHIP.md",
+      "bytes": 1538,
+      "blob": "9c07997cdfa670b7656800b0b052609f28cda400",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "archive/numina-builder/23a223bcbd3818eb2fc685ea2580b6e5a7dfdf03/README.md",
+      "bytes": 2376,
+      "blob": "d94d4ca87f2ab66eabdc461c0517d10b6bd13ba9",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "archive/numina-builder/f85e9428fa8bf0371931429479f31b0348ead454/README.md",
+      "bytes": 2046,
+      "blob": "1b169e4895d31a6e6869a8142d8d6116962f27f6",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "archive/numina-builder/f85e9428fa8bf0371931429479f31b0348ead454/sources.md",
+      "bytes": 3257,
+      "blob": "a71ae823f8369d81f36ae741620d3b4c413ad23e",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "artifacts/numina-six-modules/run4/status.md",
+      "bytes": 150,
+      "blob": "234a29f09ac17951c0e082979e02137f977fe069",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "artifacts/numina-six-modules/run4/why-no-push.md",
+      "bytes": 626,
+      "blob": "046886f098de5c2fee6e7378289b7c26194c31ad",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "config/numina-agentforce-tasks.v1.json",
+      "bytes": 205407,
+      "blob": "90632aaa032f9b22897cfecb86dcd0ab8f1191df",
+      "scope": "structured-agent-task-container",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "consolidated-evidence/BACKUP-MANIFEST.md",
+      "bytes": 476,
+      "blob": "d8c5bbd8b6655bd149a197be3b6aaf815d53aeff",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "consolidated-evidence/GITLINK-RECOVERY.md",
+      "bytes": 774,
+      "blob": "080f012704de42f9eb3da1197faffeacd7bf27ae",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "consolidated-evidence/memory/MEMORY.md",
+      "bytes": 18900,
+      "blob": "a575602e810d7c608dc855ba2621edf48ac34f14",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "consolidated-evidence/memory/groups/INDEX.md",
+      "bytes": 414,
+      "blob": "e0aa9b22cafd7d38d7493d730e7ea454ad541829",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "consolidated-evidence/memory/groups/kott-family.md",
+      "bytes": 1544,
+      "blob": "59ba3246f90c8024244c6902bd8089cf5ab8e5fa",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "consolidated-evidence/memory/people/INDEX.md",
+      "bytes": 1107,
+      "blob": "8d888140c17cc3282e839b95fd8e2341c48246a5",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "consolidated-evidence/memory/people/abigail-kott.md",
+      "bytes": 1055,
+      "blob": "fa26f2205a60e5e73866c18fc37563a258312a32",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "consolidated-evidence/memory/people/joseph-j-kott.md",
+      "bytes": 1406,
+      "blob": "1ecdf66779847b084cf8c6e573151a204e9d0a9c",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "consolidated-evidence/memory/people/lauren-j-anderson.md",
+      "bytes": 4203,
+      "blob": "762fc27ee2cd5754c4c2bec01d77f681eb144e13",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "consolidated-evidence/memory/people/marti-j-kott.md",
+      "bytes": 1404,
+      "blob": "7804e8edca00075197d4be16b9f27fe44364941b",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "consolidated-evidence/numina-auth-model/README.md",
+      "bytes": 2794,
+      "blob": "cc3a0ba3d16146d17f9241c7a6fb1695b717f709",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "db/README.md",
+      "bytes": 678,
+      "blob": "f56144d1f685ccd528577e67902a648d8448c57a",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Architecture-layers.md",
+      "bytes": 2230,
+      "blob": "37b9a70d4aaa5aa7ee48c2a56bc38a5516ab9ea2",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Business-core.md",
+      "bytes": 767,
+      "blob": "718191808c557dbe047dced2c569e32980f43f2d",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/COMPLIANCE-ATTORNEY-REVIEW.md",
+      "bytes": 2566,
+      "blob": "d894585d61a6bd2f19dd339dc6b0379a544a47f1",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/COMPLIANCE-KYC-AML.md",
+      "bytes": 3891,
+      "blob": "0cd748479f8f4d282aec793ea033a9d428cc46c1",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Clearing-Stability-v1.8.md",
+      "bytes": 1312,
+      "blob": "1f90d6ac7eed4272b5dfd32772b019ba63d65f98",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/CLEARING-STABILITY-v1.8.md",
+        "runtime/verifier-rc27/CLEARING-STABILITY-v1.8.md",
+        "runtime/verifier-v2.0/core/CLEARING-STABILITY-v1.8.md",
+        "vendor/numina-core-v1.8/CLEARING-STABILITY-v1.8.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Compute-to-Value-Architecture.md",
+      "bytes": 5732,
+      "blob": "650c3ca9dbd4502e3a21ba1c3ff73df78d11bae8",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Conformance-v0.1.md",
+      "bytes": 3270,
+      "blob": "b36d826807dedc60279c783b53181219a01d4aa1",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Control-Plane-v1.md",
+      "bytes": 6641,
+      "blob": "662326cc1f38cb82acc55f1344150cdd67d5cc43",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Control-Plane-v1.md",
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Control-Plane-v1.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Denomination-Policy-v4.md",
+      "bytes": 1338,
+      "blob": "0e4f5a8e723b8ddb03dcc8ecdcc7fd8b89d44c84",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/EAC-v0.1.md",
+      "bytes": 8289,
+      "blob": "315392f7df6795aa08dc412c4fadb1bab935f361",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Ed25519-Recovered-Evidence-Update.md",
+      "bytes": 11468,
+      "blob": "31eaa6eb0c6216a2849c9857ed7e5b3924dfa6c4",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Frontier-v2.md",
+      "bytes": 5662,
+      "blob": "cd821db6eb993ab747caa8d01a6492a3fc02aaed",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Frozen-Constitution-v0.2.md",
+      "bytes": 1320,
+      "blob": "e52dd5da35a07d14ad7177e85da2f63a24cd8746",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.2.md",
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.2.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.2.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.2.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/LICENSE.md",
+      "bytes": 1503,
+      "blob": "ddb06613cfdcb12afb9c19e897d3a9b73498639a",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "LICENSE.md",
+        "docs/contracts/LICENSE.md",
+        "integrations/codex/numina/LICENSE.md",
+        "integrations/numina/LICENSE.md",
+        "mobile/android/LICENSE.md",
+        "mobile/ios/LICENSE.md",
+        "public/LICENSE.md",
+        "runtime/nusd/LICENSE.md",
+        "runtime/nusd/development/LICENSE.md",
+        "runtime/vercel-production/LICENSE.md",
+        "runtime/vercel-production/public/downloads/LICENSE.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/LOCAL-ADMIN-RUNBOOK.md",
+      "bytes": 4342,
+      "blob": "ebf6bae595c72f32bdf9c006cc1b1a9d617e8fa3",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/LOCAL-TREASURY-MCP.md",
+      "bytes": 6488,
+      "blob": "6359ebd5c512883af4c40e547bd4f29ea8f24ed9",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/MCP-AUTH-INVENTORY.md",
+      "bytes": 4014,
+      "blob": "4b5713eb936e06a1111be5286820f65ef4cb82ea",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Multi-Cloud-Alignment-v5.md",
+      "bytes": 2391,
+      "blob": "de072b2e647457861241c2c2b9f856f60eeaa9a4",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/NOTICE.md",
+      "bytes": 2515,
+      "blob": "84834737e8894a410738bd46a648825e8dd70943",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "NOTICE.md",
+        "docs/contracts/NOTICE.md",
+        "integrations/codex/numina/NOTICE.md",
+        "integrations/numina/NOTICE.md",
+        "mobile/android/NOTICE.md",
+        "mobile/ios/NOTICE.md",
+        "public/NOTICE.md",
+        "runtime/nusd/NOTICE.md",
+        "runtime/nusd/development/NOTICE.md",
+        "runtime/vercel-production/NOTICE.md",
+        "runtime/vercel-production/public/downloads/NOTICE.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/NUSD-Contracts-v4.md",
+      "bytes": 3394,
+      "blob": "723a1aa3d3028966997ee5e04e22bcf98c6e38dd",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/NUSD-Conversion-Contracts.md",
+      "bytes": 14508,
+      "blob": "951ca24a5d4abf387bf51927d2b8df7383c95eb4",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/NUSD-Minting-v4.md",
+      "bytes": 4323,
+      "blob": "9d99320a994482bf54cbc0299b87dbe412788702",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/NUSD-Provider-Routing.md",
+      "bytes": 3214,
+      "blob": "3c4eca27617d469430c7aba1bc0e29d2073d7559",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Numina-5-Release.md",
+      "bytes": 1819,
+      "blob": "a5fd5224df3f5933b2f1dd8f418f639927b4afdc",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Numina-500T-Deployment-Sequence.md",
+      "bytes": 4842,
+      "blob": "0f4608e896356f2bc31a680cdb2ca81540f99f81",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Numina-500T-Simulation.md",
+      "bytes": 2235,
+      "blob": "e89dd434f0e28f500f2efe16eca950cf5b273815",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Numina-Agentforce-Execution.md",
+      "bytes": 3913,
+      "blob": "2fe57bc5313eab3640062f5074f7bd23dff61bf3",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Numina-Agentforce-Execution.md",
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Numina-Agentforce-Execution.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Numina-Browser-Deployment-Preparation.md",
+      "bytes": 4788,
+      "blob": "244f05266eaa732b856694dc4b1753cd74c8d9fb",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Numina-Continuous-Cloud-Coordination.md",
+      "bytes": 4389,
+      "blob": "0b5c29cbfec2205523ed3e17e0cc9d9cc5fed356",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Numina-Continuous-Cloud-Coordination.md",
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Numina-Continuous-Cloud-Coordination.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Numina-Control-Room-Map.md",
+      "bytes": 1668,
+      "blob": "9234fb204045e3f94a0affc2293d5519f855ca7a",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Numina-Control-Room-Map.md",
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Numina-Control-Room-Map.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Numina-Financial-Approval-Evidence.md",
+      "bytes": 10326,
+      "blob": "5e60ef9d95fcebd7a94fabf67d51b687adf5e249",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Numina-Financial-Document-Templates.md",
+      "bytes": 7067,
+      "blob": "a417a61ffeb03d5525fd99803573771075c4c587",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Numina-Financial-Services.md",
+      "bytes": 10306,
+      "blob": "30791131e988ca6938a9044739146e3b95d93ce8",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Numina-IBM-QPU-Evidence-2026-10-11.md",
+      "bytes": 2327,
+      "blob": "758adbaa06c167d6ddc49d2550da18eead26ae17",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Numina-IBM-QPU-Evidence-2026-10-11.md",
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Numina-IBM-QPU-Evidence-2026-10-11.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Numina-Legacy-Closure-Reference-2026-10-11.md",
+      "bytes": 4624,
+      "blob": "f5b1934ead755fd959413244bb8379d45a70b4f0",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Numina-Legacy-Closure-Reference-2026-10-11.md",
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Numina-Legacy-Closure-Reference-2026-10-11.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Numina-Legacy-Journal-Reference.md",
+      "bytes": 5766,
+      "blob": "be134e8f111acadc6f09fd6921542b34b84afcfc",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Numina-Legacy-Journal-Reference.md",
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Numina-Legacy-Journal-Reference.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Numina-Local-Wallet.md",
+      "bytes": 2988,
+      "blob": "8796fe9613b5109f0dddabe96bb97a1697ff2f40",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Numina-Node26-Setup.md",
+      "bytes": 3019,
+      "blob": "57e3ee7d4f9df49d14bfcc54f780a55a221b728b",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Numina-Root-Alignment-v3.md",
+      "bytes": 1936,
+      "blob": "715c1c997598634cfb2493c845fcd5451219354e",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Numina-Security.md",
+      "bytes": 27782,
+      "blob": "b1698081aa6fdca93d474595c989aab82389c949",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Numina-Singular-Release-Integration.md",
+      "bytes": 1267,
+      "blob": "cbf66070d10f0a6bf9d46d7da66395dd41bd078b",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Numina-Treasury-Alignment-2026-10-11.md",
+      "bytes": 13990,
+      "blob": "47c3b797d6d8c620bd942a677f2b239a2873390d",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Numina-Treasury-Alignment-2026-10-11.md",
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Numina-Treasury-Alignment-2026-10-11.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Numina-Wallet-Signing-Controls.md",
+      "bytes": 12222,
+      "blob": "4316e25256fb69de84964c2968939de785191d23",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/OWNERSHIP.md",
+      "bytes": 1767,
+      "blob": "d573418fb2dbabfa4a43f29e5c575deaaaf51b84",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "OWNERSHIP.md",
+        "docs/contracts/OWNERSHIP.md",
+        "integrations/codex/numina/OWNERSHIP.md",
+        "integrations/numina/OWNERSHIP.md",
+        "mobile/android/OWNERSHIP.md",
+        "mobile/ios/OWNERSHIP.md",
+        "public/OWNERSHIP.md",
+        "runtime/nusd/OWNERSHIP.md",
+        "runtime/vercel-production/OWNERSHIP.md",
+        "runtime/vercel-production/public/downloads/OWNERSHIP.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Operations-v0.1.md",
+      "bytes": 4398,
+      "blob": "e3244a2f1e25a6a39ec45e64617a801e172645cf",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/POST-QUANTUM-FOLLOWUP.md",
+      "bytes": 1736,
+      "blob": "8ed904826e4c3dd1c1c144e3a0b2965475ad6ad7",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/POST-QUANTUM-READINESS.md",
+      "bytes": 4424,
+      "blob": "754b162bbf69c4823700e20505ea5a8788c7b00f",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Provider-Confirmation-Request-v4.md",
+      "bytes": 3134,
+      "blob": "c399674c8a4b99b5c80ee014eeb2406f66b1fafe",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/RC26-Production-v3.md",
+      "bytes": 877,
+      "blob": "321edfb824c3f0ef2186da0f25be8f93c512cf98",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/RC26-Singularity-v3.md",
+      "bytes": 1808,
+      "blob": "ea0683cea2902becde6580e42b86a9d0803be334",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Receipt-Audit-2026-10-09.md",
+      "bytes": 5374,
+      "blob": "094d7d47ebdf59985449f6b528914b86e1aeaef8",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Recognition-Profile-v0.1.md",
+      "bytes": 2962,
+      "blob": "8224887cd70d06956222a2d39d64883e6b637c18",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Source-Alignment-v3.md",
+      "bytes": 3543,
+      "blob": "94bc5f2159f27881ccb539aa878a100bb6b9497d",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Source-Alignment-v4.md",
+      "bytes": 8958,
+      "blob": "5a92da5a692a8978d5920bbbdfd73f7b3884ddcf",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Source-Alignment-v5.md",
+      "bytes": 1791,
+      "blob": "c89b7de8254c7d2727de28e7b66981625692be3d",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Stripe-Provider-Route-Setup.md",
+      "bytes": 6146,
+      "blob": "50c3f0c05d01473c058b697b080b250886747120",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Telemetry-and-Quantum.md",
+      "bytes": 17318,
+      "blob": "f6625ed8a3f9e9eb0787b7506d6e85cf225d573d",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Transfer-Receipt-Verification.md",
+      "bytes": 4723,
+      "blob": "4fdae01af3712f6a479009bcea188449169b4f21",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/Treasury-Evidence-v3.md",
+      "bytes": 2845,
+      "blob": "d9b29d8f556be344d87012889bbf76c104957a13",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/approved-reviews/nusd-uncapped-500t/README.md",
+      "bytes": 2305,
+      "blob": "e66cd4292bfabe42b986ef374654dfcefb2157c3",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/approved-reviews/nusd-uncapped-500t/SECURITY-AND-INTEGRATION.md",
+      "bytes": 2374,
+      "blob": "11cedf9a661d46b19cfc45e409a235a10e7d6efa",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/architecture/numina-5-shared-capabilities-product-economics.md",
+      "bytes": 5160,
+      "blob": "9332d5fcf7d359029ddabf64f8468c568615fc01",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/architecture/numina-core-successor-proposal.md",
+      "bytes": 1404,
+      "blob": "379f180f95f8bb0a37af6aa4ce662b6fea4097d5",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/audits/2026-11-11-infra-integrity-audit.md",
+      "bytes": 11867,
+      "blob": "aa5e3684474c6671dcb7d156c4335a1aa210fed2",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/contracts/LICENSE.md",
+      "bytes": 1503,
+      "blob": "ddb06613cfdcb12afb9c19e897d3a9b73498639a",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "LICENSE.md",
+        "docs/LICENSE.md",
+        "integrations/codex/numina/LICENSE.md",
+        "integrations/numina/LICENSE.md",
+        "mobile/android/LICENSE.md",
+        "mobile/ios/LICENSE.md",
+        "public/LICENSE.md",
+        "runtime/nusd/LICENSE.md",
+        "runtime/nusd/development/LICENSE.md",
+        "runtime/vercel-production/LICENSE.md",
+        "runtime/vercel-production/public/downloads/LICENSE.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/contracts/NOTICE.md",
+      "bytes": 2515,
+      "blob": "84834737e8894a410738bd46a648825e8dd70943",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "NOTICE.md",
+        "docs/NOTICE.md",
+        "integrations/codex/numina/NOTICE.md",
+        "integrations/numina/NOTICE.md",
+        "mobile/android/NOTICE.md",
+        "mobile/ios/NOTICE.md",
+        "public/NOTICE.md",
+        "runtime/nusd/NOTICE.md",
+        "runtime/nusd/development/NOTICE.md",
+        "runtime/vercel-production/NOTICE.md",
+        "runtime/vercel-production/public/downloads/NOTICE.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/contracts/OWNERSHIP.md",
+      "bytes": 1767,
+      "blob": "d573418fb2dbabfa4a43f29e5c575deaaaf51b84",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "OWNERSHIP.md",
+        "docs/OWNERSHIP.md",
+        "integrations/codex/numina/OWNERSHIP.md",
+        "integrations/numina/OWNERSHIP.md",
+        "mobile/android/OWNERSHIP.md",
+        "mobile/ios/OWNERSHIP.md",
+        "public/OWNERSHIP.md",
+        "runtime/nusd/OWNERSHIP.md",
+        "runtime/vercel-production/OWNERSHIP.md",
+        "runtime/vercel-production/public/downloads/OWNERSHIP.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/legal-drafts/README.md",
+      "bytes": 2230,
+      "blob": "616a431b00dff6696c585e0a03d78d6d47b247ba",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/legal-drafts/privacy-policy.DRAFT.md",
+      "bytes": 5512,
+      "blob": "b41fe493a5cab77555dd1399d09db977f8dbec1d",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/legal-drafts/terms-of-service.DRAFT.md",
+      "bytes": 8135,
+      "blob": "d1dbf5de22812818b92872df789d89050504d970",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/numina-kotts-law.md",
+      "bytes": 2919,
+      "blob": "6181707b5a302b68cbd5bd5849390b70e6056c44",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/protocols/singularity-coordination-model.md",
+      "bytes": 7056,
+      "blob": "0e8b73f6a7993abc8a3f3c04f153fc34d0e5bcf4",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/provenance/run-34717406980/SLSA-BUILD-L3-ASSESSMENT.md",
+      "bytes": 6823,
+      "blob": "9d43aaf03ded137ee2a16fcf4aee191cbb59d501",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/provenance/runtime-34725802271/RECHECK.md",
+      "bytes": 1866,
+      "blob": "23713bf12c985258c1076e40315d77a983568cc2",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/provenance/runtime-34725802271/release-review.md",
+      "bytes": 2844,
+      "blob": "8b97a8cf28cb2c13724182f91a136aeff08627ee",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/strategy/numina-5-multidimensional-roadmap.md",
+      "bytes": 3363,
+      "blob": "252c5aec1c1657c5d0914638aafc3da9a03a0c7e",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/strategy/numina-5-unified-evidence-alignment.md",
+      "bytes": 3013,
+      "blob": "b5df0fa9ec7025690c39f866061e8f1a954454a0",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "docs/treasury-client-alignment.md",
+      "bytes": 7584,
+      "blob": "a4c7313c104211852e79a94f6f3197bd420837b1",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "integrations/codex/numina/LICENSE.md",
+      "bytes": 1503,
+      "blob": "ddb06613cfdcb12afb9c19e897d3a9b73498639a",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "LICENSE.md",
+        "docs/LICENSE.md",
+        "docs/contracts/LICENSE.md",
+        "integrations/numina/LICENSE.md",
+        "mobile/android/LICENSE.md",
+        "mobile/ios/LICENSE.md",
+        "public/LICENSE.md",
+        "runtime/nusd/LICENSE.md",
+        "runtime/nusd/development/LICENSE.md",
+        "runtime/vercel-production/LICENSE.md",
+        "runtime/vercel-production/public/downloads/LICENSE.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "integrations/codex/numina/NOTICE.md",
+      "bytes": 2515,
+      "blob": "84834737e8894a410738bd46a648825e8dd70943",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "NOTICE.md",
+        "docs/NOTICE.md",
+        "docs/contracts/NOTICE.md",
+        "integrations/numina/NOTICE.md",
+        "mobile/android/NOTICE.md",
+        "mobile/ios/NOTICE.md",
+        "public/NOTICE.md",
+        "runtime/nusd/NOTICE.md",
+        "runtime/nusd/development/NOTICE.md",
+        "runtime/vercel-production/NOTICE.md",
+        "runtime/vercel-production/public/downloads/NOTICE.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "integrations/codex/numina/OWNERSHIP.md",
+      "bytes": 1767,
+      "blob": "d573418fb2dbabfa4a43f29e5c575deaaaf51b84",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "OWNERSHIP.md",
+        "docs/OWNERSHIP.md",
+        "docs/contracts/OWNERSHIP.md",
+        "integrations/numina/OWNERSHIP.md",
+        "mobile/android/OWNERSHIP.md",
+        "mobile/ios/OWNERSHIP.md",
+        "public/OWNERSHIP.md",
+        "runtime/nusd/OWNERSHIP.md",
+        "runtime/vercel-production/OWNERSHIP.md",
+        "runtime/vercel-production/public/downloads/OWNERSHIP.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "integrations/codex/numina/README.md",
+      "bytes": 3046,
+      "blob": "a86df481c6bc0df461713ca45e0e651aa14e9f6f",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "integrations/codex/numina/skills/numina/SKILL.md",
+      "bytes": 2380,
+      "blob": "a2d6847b5e33cb9a3bd91951a9ba8777ec0e61cf",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "integrations/numina/API-CONTRACT.md",
+      "bytes": 12383,
+      "blob": "437bfa06f20714e44d5cef9589628c698915e1ef",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "integrations/numina/COMPATIBILITY.md",
+      "bytes": 3513,
+      "blob": "e9c1a4863e150b9c9654ac515a67e88382f3209d",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "integrations/numina/EVIDENCE.md",
+      "bytes": 6410,
+      "blob": "f3b1dfbf5a14e3cd1b64b007cde3e502ef495ddd",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "integrations/numina/INSTALL.md",
+      "bytes": 3995,
+      "blob": "abba0413ffc1c0d1aec582a585398b98ebb04b03",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "integrations/numina/LICENSE.md",
+      "bytes": 1503,
+      "blob": "ddb06613cfdcb12afb9c19e897d3a9b73498639a",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "LICENSE.md",
+        "docs/LICENSE.md",
+        "docs/contracts/LICENSE.md",
+        "integrations/codex/numina/LICENSE.md",
+        "mobile/android/LICENSE.md",
+        "mobile/ios/LICENSE.md",
+        "public/LICENSE.md",
+        "runtime/nusd/LICENSE.md",
+        "runtime/nusd/development/LICENSE.md",
+        "runtime/vercel-production/LICENSE.md",
+        "runtime/vercel-production/public/downloads/LICENSE.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "integrations/numina/NOTICE.md",
+      "bytes": 2515,
+      "blob": "84834737e8894a410738bd46a648825e8dd70943",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "NOTICE.md",
+        "docs/NOTICE.md",
+        "docs/contracts/NOTICE.md",
+        "integrations/codex/numina/NOTICE.md",
+        "mobile/android/NOTICE.md",
+        "mobile/ios/NOTICE.md",
+        "public/NOTICE.md",
+        "runtime/nusd/NOTICE.md",
+        "runtime/nusd/development/NOTICE.md",
+        "runtime/vercel-production/NOTICE.md",
+        "runtime/vercel-production/public/downloads/NOTICE.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "integrations/numina/OWNERSHIP.md",
+      "bytes": 1767,
+      "blob": "d573418fb2dbabfa4a43f29e5c575deaaaf51b84",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "OWNERSHIP.md",
+        "docs/OWNERSHIP.md",
+        "docs/contracts/OWNERSHIP.md",
+        "integrations/codex/numina/OWNERSHIP.md",
+        "mobile/android/OWNERSHIP.md",
+        "mobile/ios/OWNERSHIP.md",
+        "public/OWNERSHIP.md",
+        "runtime/nusd/OWNERSHIP.md",
+        "runtime/vercel-production/OWNERSHIP.md",
+        "runtime/vercel-production/public/downloads/OWNERSHIP.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "integrations/numina/README.md",
+      "bytes": 8546,
+      "blob": "a9fb0187724d498ae3363a3336cf09372ad63399",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "integrations/numina/SECURITY.md",
+      "bytes": 3898,
+      "blob": "2851f056a33e1ec617c6dacc47474342a012b0f7",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "integrations/numina/VALIDATION.md",
+      "bytes": 1583,
+      "blob": "9c06bc205a40469b5f50bddb6eb52a18869fec8f",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "integrations/numina/examples/NVIDIA.md",
+      "bytes": 6496,
+      "blob": "17e8710a0bad3d0fc3b60f61d8fdfeac209fcb72",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "integrations/numina/history/0.2.0/VALIDATION.md",
+      "bytes": 956,
+      "blob": "d7cd63c14eca61bfe0ada18feeeefc68e3ba6362",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "local/compliance/CHECKLIST.md",
+      "bytes": 10341,
+      "blob": "d8f159178c0a0f3f9a0bfae6e376009fdffa37b5",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "local/compliance/README.md",
+      "bytes": 9441,
+      "blob": "1c500cd9707a55306fbb3656e3e398ff246572d4",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "local/compliance/grc/README.md",
+      "bytes": 2196,
+      "blob": "81a13cc8ca657d04cd50ae0218e394799fceb5ce",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "local/compliance/watchman/README.md",
+      "bytes": 1943,
+      "blob": "4256f7f3b92186e0167e2ef2c77ed3ffd03b65c2",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "manifest-verifier/.agents/rules/numina-zero-trust-contract.md",
+      "bytes": 2040,
+      "blob": "421be84cdfa4c3948cca4c787bf9fcb38e374092",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [
+        "numina-doc-alignment/.agents/rules/numina-zero-trust-contract.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "manifest-verifier/.agents/skills/numina-verification-suite/SKILL.md",
+      "bytes": 3083,
+      "blob": "ab1ddfd9f2e68e5e75a1c2e20655de98f665a280",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [
+        "numina-doc-alignment/.agents/skills/numina-verification-suite/SKILL.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "manifest-verifier/.agents/skills/provenance-signer-pipeline/SKILL.md",
+      "bytes": 1710,
+      "blob": "41444707217d6f85428bfe0a06f370fe86bd54c8",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "manifest-verifier/AGENTS.md",
+      "bytes": 7056,
+      "blob": "451972812540415e4d3d8c697a9ac7da9ad4185c",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [
+        "tailscale-ssh-policy/AGENTS.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "manifest-verifier/GEMINI.md",
+      "bytes": 2495,
+      "blob": "59f29d2b11f22dd4427a702b6bc7696e714f6f0d",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "manifest-verifier/LEARNED-WORKSPACE-INVARIANTS.txt",
+      "bytes": 1896,
+      "blob": "e642047be757d683b0d0d9a3e3600476f1f99e46",
+      "scope": "additional-instructions",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "ml/evaluations/README.md",
+      "bytes": 1077,
+      "blob": "c2d481cca3d14947283aed1984eea3c575516e8f",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "ml/inference/GGUF-EXECUTION.md",
+      "bytes": 1490,
+      "blob": "68fdb81127dbb12e5af9e8122145397432a2f12a",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "ml/inference/README.md",
+      "bytes": 968,
+      "blob": "568214a5c817967046575099bebc6c189b9ed0ea",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "ml/inference/REAL-MODEL-ACCEPTANCE.md",
+      "bytes": 2056,
+      "blob": "6926e2b85f8554c6b3a91ddc75cb6475a2a856d2",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "mobile/android/LICENSE.md",
+      "bytes": 1503,
+      "blob": "ddb06613cfdcb12afb9c19e897d3a9b73498639a",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "LICENSE.md",
+        "docs/LICENSE.md",
+        "docs/contracts/LICENSE.md",
+        "integrations/codex/numina/LICENSE.md",
+        "integrations/numina/LICENSE.md",
+        "mobile/ios/LICENSE.md",
+        "public/LICENSE.md",
+        "runtime/nusd/LICENSE.md",
+        "runtime/nusd/development/LICENSE.md",
+        "runtime/vercel-production/LICENSE.md",
+        "runtime/vercel-production/public/downloads/LICENSE.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "mobile/android/NOTICE.md",
+      "bytes": 2515,
+      "blob": "84834737e8894a410738bd46a648825e8dd70943",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "NOTICE.md",
+        "docs/NOTICE.md",
+        "docs/contracts/NOTICE.md",
+        "integrations/codex/numina/NOTICE.md",
+        "integrations/numina/NOTICE.md",
+        "mobile/ios/NOTICE.md",
+        "public/NOTICE.md",
+        "runtime/nusd/NOTICE.md",
+        "runtime/nusd/development/NOTICE.md",
+        "runtime/vercel-production/NOTICE.md",
+        "runtime/vercel-production/public/downloads/NOTICE.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "mobile/android/OWNERSHIP.md",
+      "bytes": 1767,
+      "blob": "d573418fb2dbabfa4a43f29e5c575deaaaf51b84",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "OWNERSHIP.md",
+        "docs/OWNERSHIP.md",
+        "docs/contracts/OWNERSHIP.md",
+        "integrations/codex/numina/OWNERSHIP.md",
+        "integrations/numina/OWNERSHIP.md",
+        "mobile/ios/OWNERSHIP.md",
+        "public/OWNERSHIP.md",
+        "runtime/nusd/OWNERSHIP.md",
+        "runtime/vercel-production/OWNERSHIP.md",
+        "runtime/vercel-production/public/downloads/OWNERSHIP.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "mobile/android/README.md",
+      "bytes": 7563,
+      "blob": "236b232eb1fff8ee293cd6d53c8bf0d2b3a70ca9",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "mobile/ios/LICENSE.md",
+      "bytes": 1503,
+      "blob": "ddb06613cfdcb12afb9c19e897d3a9b73498639a",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "LICENSE.md",
+        "docs/LICENSE.md",
+        "docs/contracts/LICENSE.md",
+        "integrations/codex/numina/LICENSE.md",
+        "integrations/numina/LICENSE.md",
+        "mobile/android/LICENSE.md",
+        "public/LICENSE.md",
+        "runtime/nusd/LICENSE.md",
+        "runtime/nusd/development/LICENSE.md",
+        "runtime/vercel-production/LICENSE.md",
+        "runtime/vercel-production/public/downloads/LICENSE.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "mobile/ios/NOTICE.md",
+      "bytes": 2515,
+      "blob": "84834737e8894a410738bd46a648825e8dd70943",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "NOTICE.md",
+        "docs/NOTICE.md",
+        "docs/contracts/NOTICE.md",
+        "integrations/codex/numina/NOTICE.md",
+        "integrations/numina/NOTICE.md",
+        "mobile/android/NOTICE.md",
+        "public/NOTICE.md",
+        "runtime/nusd/NOTICE.md",
+        "runtime/nusd/development/NOTICE.md",
+        "runtime/vercel-production/NOTICE.md",
+        "runtime/vercel-production/public/downloads/NOTICE.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "mobile/ios/OWNERSHIP.md",
+      "bytes": 1767,
+      "blob": "d573418fb2dbabfa4a43f29e5c575deaaaf51b84",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "OWNERSHIP.md",
+        "docs/OWNERSHIP.md",
+        "docs/contracts/OWNERSHIP.md",
+        "integrations/codex/numina/OWNERSHIP.md",
+        "integrations/numina/OWNERSHIP.md",
+        "mobile/android/OWNERSHIP.md",
+        "public/OWNERSHIP.md",
+        "runtime/nusd/OWNERSHIP.md",
+        "runtime/vercel-production/OWNERSHIP.md",
+        "runtime/vercel-production/public/downloads/OWNERSHIP.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "mobile/ios/README.md",
+      "bytes": 10555,
+      "blob": "d58a11051538ed8fcb56c556c7b3834e97bddeeb",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "mobile/ios/RELEASE-INPUTS.md",
+      "bytes": 5382,
+      "blob": "01fe6f600ff53ad745df0ace764e3c82a38b7692",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "mobile/ios/Signing/APP-STORE-HANDOFF.md",
+      "bytes": 1830,
+      "blob": "7f7116cedb824d29e056f21a2191bdc7ddade728",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "mobile/ios/Signing/README.md",
+      "bytes": 4433,
+      "blob": "43776755cb20ade1ed6c6d5519ad86ce117dae37",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "mobile/signing/APPLE-SIGNING.md",
+      "bytes": 3946,
+      "blob": "4469a124d735d0195250dbbd196345fc63b99c6e",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "mobile/signing/README.md",
+      "bytes": 1844,
+      "blob": "6388146f947fb1b262d5a3e49b8a6c27a5fb3dd4",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "mobile/store-listing/en-US/README.md",
+      "bytes": 2360,
+      "blob": "89200d64d752b03591ef26b2963425234f5d99aa",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "numina-doc-alignment/.agents/rules/mesh-router-architecture.md",
+      "bytes": 1428,
+      "blob": "b307bbea600c651289557d2efff4083b6096f3bc",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [
+        ".agents/rules/mesh-router-architecture.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "numina-doc-alignment/.agents/rules/numina-zero-trust-contract.md",
+      "bytes": 2040,
+      "blob": "421be84cdfa4c3948cca4c787bf9fcb38e374092",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [
+        "manifest-verifier/.agents/rules/numina-zero-trust-contract.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "numina-doc-alignment/.agents/skills/numina-verification-suite/SKILL.md",
+      "bytes": 3083,
+      "blob": "ab1ddfd9f2e68e5e75a1c2e20655de98f665a280",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [
+        "manifest-verifier/.agents/skills/numina-verification-suite/SKILL.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "numina-doc-alignment/AGENTS.md",
+      "bytes": 38239,
+      "blob": "b4805b2c6df92012fef417930003993f28a784f3",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "numina-doc-alignment/GEMINI.md",
+      "bytes": 2390,
+      "blob": "893adfeb5177e5743116cab571375c2293451f0b",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [
+        "GEMINI.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "numina-doc-alignment/VICTORY_CERTIFICATE.md",
+      "bytes": 4798,
+      "blob": "25d6d415366ba8d48db9f2438d03031266313027",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "VICTORY_CERTIFICATE.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "numina-doc-alignment/docs/NUSD-Conversion-Contracts.md",
+      "bytes": 7694,
+      "blob": "d60908deb6fc620436c68e40ce0138c661340b4e",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "numina-doc-alignment/docs/Numina-Evidence-Integration-Gates-2026-10-11.md",
+      "bytes": 7421,
+      "blob": "40a1e7b1e24b31039113ed3203877c002eab705f",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "numina-doc-alignment/docs/Numina-Security.md",
+      "bytes": 10407,
+      "blob": "2f77b7a72500b2563b97b33dc27c851c5f3f40cb",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "numina-production-mcp/QUARANTINED.md",
+      "bytes": 374,
+      "blob": "9ba3ccb17e9abfd4dc0b33792d9390020c8dc03b",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "numina-stripe-app/README.md",
+      "bytes": 1781,
+      "blob": "8e90caa4d68aa444c740572300376a58d0282957",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "public/DEPLOY-VERIFICATION-CHECKLIST.md",
+      "bytes": 5666,
+      "blob": "a7aa2dbc6c09ac3b86de2b89f4b0f29a4cd34c09",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "public/INFRA-ASKS.md",
+      "bytes": 6462,
+      "blob": "a6111a52405c148276d5a0695257957ce1710415",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "public/LICENSE.md",
+      "bytes": 1503,
+      "blob": "ddb06613cfdcb12afb9c19e897d3a9b73498639a",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "LICENSE.md",
+        "docs/LICENSE.md",
+        "docs/contracts/LICENSE.md",
+        "integrations/codex/numina/LICENSE.md",
+        "integrations/numina/LICENSE.md",
+        "mobile/android/LICENSE.md",
+        "mobile/ios/LICENSE.md",
+        "runtime/nusd/LICENSE.md",
+        "runtime/nusd/development/LICENSE.md",
+        "runtime/vercel-production/LICENSE.md",
+        "runtime/vercel-production/public/downloads/LICENSE.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "public/NOTICE.md",
+      "bytes": 2515,
+      "blob": "84834737e8894a410738bd46a648825e8dd70943",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "NOTICE.md",
+        "docs/NOTICE.md",
+        "docs/contracts/NOTICE.md",
+        "integrations/codex/numina/NOTICE.md",
+        "integrations/numina/NOTICE.md",
+        "mobile/android/NOTICE.md",
+        "mobile/ios/NOTICE.md",
+        "runtime/nusd/NOTICE.md",
+        "runtime/nusd/development/NOTICE.md",
+        "runtime/vercel-production/NOTICE.md",
+        "runtime/vercel-production/public/downloads/NOTICE.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "public/OWNERSHIP.md",
+      "bytes": 1767,
+      "blob": "d573418fb2dbabfa4a43f29e5c575deaaaf51b84",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "OWNERSHIP.md",
+        "docs/OWNERSHIP.md",
+        "docs/contracts/OWNERSHIP.md",
+        "integrations/codex/numina/OWNERSHIP.md",
+        "integrations/numina/OWNERSHIP.md",
+        "mobile/android/OWNERSHIP.md",
+        "mobile/ios/OWNERSHIP.md",
+        "runtime/nusd/OWNERSHIP.md",
+        "runtime/vercel-production/OWNERSHIP.md",
+        "runtime/vercel-production/public/downloads/OWNERSHIP.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "public/SITE-OVERHAUL-AUDIT.md",
+      "bytes": 20304,
+      "blob": "64bc0378ebbdee4c589f502285d30bff59bbab90",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "quarantine/.cloudflared_isolated/README.md",
+      "bytes": 1360,
+      "blob": "9759a9fbcf7a0115715cc4826b10dc8bdcfffa4b",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/RELEASE-ATTESTATION.md",
+      "bytes": 2547,
+      "blob": "ab3a5515a7da03f5bcd1a4e58591a9e0b2a20c50",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/apple-signing-2026-09-16.md",
+      "bytes": 3301,
+      "blob": "79c0bcb15927683a8b0221bbfcab4ce11247b40a",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/connections-2026-09-15.md",
+      "bytes": 3894,
+      "blob": "0335693a8cac93b6f5430b78a2f21caa53f25f6a",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/decoded-attribution-closure-2026-10-11/README.md",
+      "bytes": 2339,
+      "blob": "7d9cb1c17bb0c1b3c45897925cf56748e4df5712",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/final-manuscript-delivery-2026-10-10/supplemental/README.md",
+      "bytes": 1747,
+      "blob": "01fd04218123cfe5465d08a68e38fda12ba266c8",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/play-ignite-2026-09-15.md",
+      "bytes": 17891,
+      "blob": "d668add737e13a0da169d24e8fdb3695d5a2325e",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/play-listing-assets-2026-09-16.md",
+      "bytes": 1331,
+      "blob": "c76e5cb30effc840adf283d04a3935c3015bf288",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/receipt-audit-2026-10-09/audit.md",
+      "bytes": 2681,
+      "blob": "86e55257d93be6c3ba036d0a20f9c46d1a49b976",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/v162-operational-signing-2026-10-11/README.md",
+      "bytes": 1362,
+      "blob": "ff0ec9b415b1c12135f8baae549d95b1bcd4f5c5",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "release-evidence/v162-operational-signing-2026-10-11/signed-supplement/README.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/v162-operational-signing-2026-10-11/signed-documents/README.md",
+      "bytes": 1416,
+      "blob": "3849184c074d62962b7f48079a78f45ee1ff9bd3",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Control-Plane-v1.md",
+      "bytes": 6641,
+      "blob": "662326cc1f38cb82acc55f1344150cdd67d5cc43",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "docs/Control-Plane-v1.md",
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Control-Plane-v1.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Numina-Agentforce-Execution.md",
+      "bytes": 3913,
+      "blob": "2fe57bc5313eab3640062f5074f7bd23dff61bf3",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "docs/Numina-Agentforce-Execution.md",
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Numina-Agentforce-Execution.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Numina-Continuous-Cloud-Coordination.md",
+      "bytes": 4389,
+      "blob": "0b5c29cbfec2205523ed3e17e0cc9d9cc5fed356",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "docs/Numina-Continuous-Cloud-Coordination.md",
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Numina-Continuous-Cloud-Coordination.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Numina-Control-Room-Map.md",
+      "bytes": 1668,
+      "blob": "9234fb204045e3f94a0affc2293d5519f855ca7a",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "docs/Numina-Control-Room-Map.md",
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Numina-Control-Room-Map.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Numina-IBM-QPU-Evidence-2026-10-11.md",
+      "bytes": 2327,
+      "blob": "758adbaa06c167d6ddc49d2550da18eead26ae17",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "docs/Numina-IBM-QPU-Evidence-2026-10-11.md",
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Numina-IBM-QPU-Evidence-2026-10-11.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Numina-Legacy-Closure-Reference-2026-10-11.md",
+      "bytes": 4624,
+      "blob": "f5b1934ead755fd959413244bb8379d45a70b4f0",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "docs/Numina-Legacy-Closure-Reference-2026-10-11.md",
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Numina-Legacy-Closure-Reference-2026-10-11.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Numina-Legacy-Journal-Reference.md",
+      "bytes": 5766,
+      "blob": "be134e8f111acadc6f09fd6921542b34b84afcfc",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "docs/Numina-Legacy-Journal-Reference.md",
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Numina-Legacy-Journal-Reference.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Numina-Node26-Setup.md",
+      "bytes": 2393,
+      "blob": "fb7859bde8fda341df42f0a3437a6a1e20bcfda3",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Numina-Node26-Setup.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Numina-Security.md",
+      "bytes": 27535,
+      "blob": "df7ceaebaa6f0b89d42998040ba4a42402cd915b",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Numina-Security.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Numina-Treasury-Alignment-2026-10-11.md",
+      "bytes": 13990,
+      "blob": "47c3b797d6d8c620bd942a677f2b239a2873390d",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "docs/Numina-Treasury-Alignment-2026-10-11.md",
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Numina-Treasury-Alignment-2026-10-11.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Control-Plane-v1.md",
+      "bytes": 6641,
+      "blob": "662326cc1f38cb82acc55f1344150cdd67d5cc43",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "docs/Control-Plane-v1.md",
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Control-Plane-v1.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Numina-Agentforce-Execution.md",
+      "bytes": 3913,
+      "blob": "2fe57bc5313eab3640062f5074f7bd23dff61bf3",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "docs/Numina-Agentforce-Execution.md",
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Numina-Agentforce-Execution.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Numina-Continuous-Cloud-Coordination.md",
+      "bytes": 4389,
+      "blob": "0b5c29cbfec2205523ed3e17e0cc9d9cc5fed356",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "docs/Numina-Continuous-Cloud-Coordination.md",
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Numina-Continuous-Cloud-Coordination.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Numina-Control-Room-Map.md",
+      "bytes": 1668,
+      "blob": "9234fb204045e3f94a0affc2293d5519f855ca7a",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "docs/Numina-Control-Room-Map.md",
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Numina-Control-Room-Map.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Numina-IBM-QPU-Evidence-2026-10-11.md",
+      "bytes": 2327,
+      "blob": "758adbaa06c167d6ddc49d2550da18eead26ae17",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "docs/Numina-IBM-QPU-Evidence-2026-10-11.md",
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Numina-IBM-QPU-Evidence-2026-10-11.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Numina-Legacy-Closure-Reference-2026-10-11.md",
+      "bytes": 4624,
+      "blob": "f5b1934ead755fd959413244bb8379d45a70b4f0",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "docs/Numina-Legacy-Closure-Reference-2026-10-11.md",
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Numina-Legacy-Closure-Reference-2026-10-11.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Numina-Legacy-Journal-Reference.md",
+      "bytes": 5766,
+      "blob": "be134e8f111acadc6f09fd6921542b34b84afcfc",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "docs/Numina-Legacy-Journal-Reference.md",
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Numina-Legacy-Journal-Reference.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Numina-Node26-Setup.md",
+      "bytes": 2393,
+      "blob": "fb7859bde8fda341df42f0a3437a6a1e20bcfda3",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Numina-Node26-Setup.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Numina-Security.md",
+      "bytes": 27535,
+      "blob": "df7ceaebaa6f0b89d42998040ba4a42402cd915b",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Numina-Security.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/docs/Numina-Treasury-Alignment-2026-10-11.md",
+      "bytes": 13990,
+      "blob": "47c3b797d6d8c620bd942a677f2b239a2873390d",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "docs/Numina-Treasury-Alignment-2026-10-11.md",
+        "release-evidence/v162-operational-signing-2026-10-11/signed-documents/numina-production/dist/client/downloads/Numina-Treasury-Alignment-2026-10-11.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/v162-operational-signing-2026-10-11/signed-documents/review/protocol-ietf-closure.md",
+      "bytes": 2338,
+      "blob": "97ce467fba1e67a19b800bb0d518e3550ae35a28",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/v162-operational-signing-2026-10-11/signed-supplement/README.md",
+      "bytes": 1362,
+      "blob": "ff0ec9b415b1c12135f8baae549d95b1bcd4f5c5",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "release-evidence/v162-operational-signing-2026-10-11/README.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/whole-protocol-review-2026-10-11/README.md",
+      "bytes": 1935,
+      "blob": "77cd78c054ee6f5eb3f2ead04257016fb9cfc073",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "release-evidence/whole-protocol-review-2026-10-11/reports/implementation-conformance-review.md",
+      "bytes": 2983,
+      "blob": "2a49e6f1a6b30d87e75f72f19e131f492f66144d",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "rules/numina-operational-invariants.md",
+      "bytes": 3011,
+      "blob": "765073faff4696ca0b6e1ed8ecc94f6b7e8fedf0",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/nusd/LICENSE.md",
+      "bytes": 1503,
+      "blob": "ddb06613cfdcb12afb9c19e897d3a9b73498639a",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "LICENSE.md",
+        "docs/LICENSE.md",
+        "docs/contracts/LICENSE.md",
+        "integrations/codex/numina/LICENSE.md",
+        "integrations/numina/LICENSE.md",
+        "mobile/android/LICENSE.md",
+        "mobile/ios/LICENSE.md",
+        "public/LICENSE.md",
+        "runtime/nusd/development/LICENSE.md",
+        "runtime/vercel-production/LICENSE.md",
+        "runtime/vercel-production/public/downloads/LICENSE.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/nusd/NOTICE.md",
+      "bytes": 2515,
+      "blob": "84834737e8894a410738bd46a648825e8dd70943",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "NOTICE.md",
+        "docs/NOTICE.md",
+        "docs/contracts/NOTICE.md",
+        "integrations/codex/numina/NOTICE.md",
+        "integrations/numina/NOTICE.md",
+        "mobile/android/NOTICE.md",
+        "mobile/ios/NOTICE.md",
+        "public/NOTICE.md",
+        "runtime/nusd/development/NOTICE.md",
+        "runtime/vercel-production/NOTICE.md",
+        "runtime/vercel-production/public/downloads/NOTICE.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/nusd/OWNERSHIP.md",
+      "bytes": 1767,
+      "blob": "d573418fb2dbabfa4a43f29e5c575deaaaf51b84",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "OWNERSHIP.md",
+        "docs/OWNERSHIP.md",
+        "docs/contracts/OWNERSHIP.md",
+        "integrations/codex/numina/OWNERSHIP.md",
+        "integrations/numina/OWNERSHIP.md",
+        "mobile/android/OWNERSHIP.md",
+        "mobile/ios/OWNERSHIP.md",
+        "public/OWNERSHIP.md",
+        "runtime/vercel-production/OWNERSHIP.md",
+        "runtime/vercel-production/public/downloads/OWNERSHIP.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/nusd/README.md",
+      "bytes": 8245,
+      "blob": "7e0b5eab8e5cd2dcb0a163829bbd3d2682bce780",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/nusd/development/LICENSE.md",
+      "bytes": 1503,
+      "blob": "ddb06613cfdcb12afb9c19e897d3a9b73498639a",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "LICENSE.md",
+        "docs/LICENSE.md",
+        "docs/contracts/LICENSE.md",
+        "integrations/codex/numina/LICENSE.md",
+        "integrations/numina/LICENSE.md",
+        "mobile/android/LICENSE.md",
+        "mobile/ios/LICENSE.md",
+        "public/LICENSE.md",
+        "runtime/nusd/LICENSE.md",
+        "runtime/vercel-production/LICENSE.md",
+        "runtime/vercel-production/public/downloads/LICENSE.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/nusd/development/NOTICE.md",
+      "bytes": 2515,
+      "blob": "84834737e8894a410738bd46a648825e8dd70943",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "NOTICE.md",
+        "docs/NOTICE.md",
+        "docs/contracts/NOTICE.md",
+        "integrations/codex/numina/NOTICE.md",
+        "integrations/numina/NOTICE.md",
+        "mobile/android/NOTICE.md",
+        "mobile/ios/NOTICE.md",
+        "public/NOTICE.md",
+        "runtime/nusd/NOTICE.md",
+        "runtime/vercel-production/NOTICE.md",
+        "runtime/vercel-production/public/downloads/NOTICE.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/nusd/development/README.md",
+      "bytes": 1047,
+      "blob": "bc199c75dc73076c5755642937a556aaa42789d1",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/nusd/history/6d/README.md",
+      "bytes": 1538,
+      "blob": "631556d6dc34c43e655789edfdbae728f1c81693",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/nusd/licenses/ethers-LICENSE.md",
+      "bytes": 1096,
+      "blob": "65689e4de70ffca20a012a6af26b111d49878cb5",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/nusd/proposals/vengeance-treasury-splitter/PROPOSED-CHANGES.md",
+      "bytes": 3869,
+      "blob": "c1fa7e260c6bbb24ab39e8d7417dd1a86dd82f1a",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/nusd/reference/vengeance-local-source-intake/RECONCILIATION.md",
+      "bytes": 3593,
+      "blob": "0052c7d69591ea49c331bf07e03d75c2336b3e70",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/nusd/reviews/uncapped-500t/tool/README.md",
+      "bytes": 4707,
+      "blob": "8bab5848ba62539255a0b414e117416a4358fad3",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/vercel-production/LICENSE.md",
+      "bytes": 1503,
+      "blob": "ddb06613cfdcb12afb9c19e897d3a9b73498639a",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "LICENSE.md",
+        "docs/LICENSE.md",
+        "docs/contracts/LICENSE.md",
+        "integrations/codex/numina/LICENSE.md",
+        "integrations/numina/LICENSE.md",
+        "mobile/android/LICENSE.md",
+        "mobile/ios/LICENSE.md",
+        "public/LICENSE.md",
+        "runtime/nusd/LICENSE.md",
+        "runtime/nusd/development/LICENSE.md",
+        "runtime/vercel-production/public/downloads/LICENSE.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/vercel-production/NOTICE.md",
+      "bytes": 2515,
+      "blob": "84834737e8894a410738bd46a648825e8dd70943",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "NOTICE.md",
+        "docs/NOTICE.md",
+        "docs/contracts/NOTICE.md",
+        "integrations/codex/numina/NOTICE.md",
+        "integrations/numina/NOTICE.md",
+        "mobile/android/NOTICE.md",
+        "mobile/ios/NOTICE.md",
+        "public/NOTICE.md",
+        "runtime/nusd/NOTICE.md",
+        "runtime/nusd/development/NOTICE.md",
+        "runtime/vercel-production/public/downloads/NOTICE.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/vercel-production/OWNERSHIP.md",
+      "bytes": 1767,
+      "blob": "d573418fb2dbabfa4a43f29e5c575deaaaf51b84",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "OWNERSHIP.md",
+        "docs/OWNERSHIP.md",
+        "docs/contracts/OWNERSHIP.md",
+        "integrations/codex/numina/OWNERSHIP.md",
+        "integrations/numina/OWNERSHIP.md",
+        "mobile/android/OWNERSHIP.md",
+        "mobile/ios/OWNERSHIP.md",
+        "public/OWNERSHIP.md",
+        "runtime/nusd/OWNERSHIP.md",
+        "runtime/vercel-production/public/downloads/OWNERSHIP.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/vercel-production/RELEASE-NOTE.md",
+      "bytes": 1449,
+      "blob": "7cef1bdfafd75ea6b5f289cb102bd226e01b3795",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/vercel-production/public/downloads/LICENSE.md",
+      "bytes": 1503,
+      "blob": "ddb06613cfdcb12afb9c19e897d3a9b73498639a",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "LICENSE.md",
+        "docs/LICENSE.md",
+        "docs/contracts/LICENSE.md",
+        "integrations/codex/numina/LICENSE.md",
+        "integrations/numina/LICENSE.md",
+        "mobile/android/LICENSE.md",
+        "mobile/ios/LICENSE.md",
+        "public/LICENSE.md",
+        "runtime/nusd/LICENSE.md",
+        "runtime/nusd/development/LICENSE.md",
+        "runtime/vercel-production/LICENSE.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/vercel-production/public/downloads/NOTICE.md",
+      "bytes": 2515,
+      "blob": "84834737e8894a410738bd46a648825e8dd70943",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "NOTICE.md",
+        "docs/NOTICE.md",
+        "docs/contracts/NOTICE.md",
+        "integrations/codex/numina/NOTICE.md",
+        "integrations/numina/NOTICE.md",
+        "mobile/android/NOTICE.md",
+        "mobile/ios/NOTICE.md",
+        "public/NOTICE.md",
+        "runtime/nusd/NOTICE.md",
+        "runtime/nusd/development/NOTICE.md",
+        "runtime/vercel-production/NOTICE.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/vercel-production/public/downloads/OWNERSHIP.md",
+      "bytes": 1767,
+      "blob": "d573418fb2dbabfa4a43f29e5c575deaaaf51b84",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [
+        "OWNERSHIP.md",
+        "docs/OWNERSHIP.md",
+        "docs/contracts/OWNERSHIP.md",
+        "integrations/codex/numina/OWNERSHIP.md",
+        "integrations/numina/OWNERSHIP.md",
+        "mobile/android/OWNERSHIP.md",
+        "mobile/ios/OWNERSHIP.md",
+        "public/OWNERSHIP.md",
+        "runtime/nusd/OWNERSHIP.md",
+        "runtime/vercel-production/OWNERSHIP.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc26/AUTHORITY-CONTROL-v1.1.md",
+      "bytes": 2401,
+      "blob": "97ece86ffeb800ea8d8be9d6b702f70df672fdcc",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc27/AUTHORITY-CONTROL-v1.1.md",
+        "runtime/verifier-v2.0/core/AUTHORITY-CONTROL-v1.1.md",
+        "vendor/numina-core-v1.8/AUTHORITY-CONTROL-v1.1.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc26/AUTONOMOUS-CONTROLLER-v1.2.md",
+      "bytes": 2904,
+      "blob": "aed450e16c0dcac69ce56187cfce3b37844d6055",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc27/AUTONOMOUS-CONTROLLER-v1.2.md",
+        "runtime/verifier-v2.0/core/AUTONOMOUS-CONTROLLER-v1.2.md",
+        "vendor/numina-core-v1.8/AUTONOMOUS-CONTROLLER-v1.2.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc26/CLEARING-STABILITY-v1.8.md",
+      "bytes": 1312,
+      "blob": "1f90d6ac7eed4272b5dfd32772b019ba63d65f98",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "docs/Clearing-Stability-v1.8.md",
+        "runtime/verifier-rc27/CLEARING-STABILITY-v1.8.md",
+        "runtime/verifier-v2.0/core/CLEARING-STABILITY-v1.8.md",
+        "vendor/numina-core-v1.8/CLEARING-STABILITY-v1.8.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc26/CONSTITUTIONAL-MARKET-v1.7.md",
+      "bytes": 1432,
+      "blob": "d5f6e57123c8b8d7ee86af4257920662fdb1f324",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc27/CONSTITUTIONAL-MARKET-v1.7.md",
+        "runtime/verifier-v2.0/core/CONSTITUTIONAL-MARKET-v1.7.md",
+        "vendor/numina-core-v1.8/CONSTITUTIONAL-MARKET-v1.7.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc26/INSTITUTION-NETWORK-v1.6.md",
+      "bytes": 1621,
+      "blob": "d4ac103a081867f144f32ae319c9083a5d64e572",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc27/INSTITUTION-NETWORK-v1.6.md",
+        "runtime/verifier-v2.0/core/INSTITUTION-NETWORK-v1.6.md",
+        "vendor/numina-core-v1.8/INSTITUTION-NETWORK-v1.6.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc26/INSTITUTIONAL-COMPILER-v1.3.md",
+      "bytes": 1179,
+      "blob": "570e2efe69458175b2517c5357299d14b2fbc89a",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc27/INSTITUTIONAL-COMPILER-v1.3.md",
+        "runtime/verifier-v2.0/core/INSTITUTIONAL-COMPILER-v1.3.md",
+        "vendor/numina-core-v1.8/INSTITUTIONAL-COMPILER-v1.3.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc26/README.md",
+      "bytes": 7498,
+      "blob": "e66f8a9e9369b97579380aa1a38499c723d8d7ba",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc27/README.md",
+        "runtime/verifier-v2.0/archive/v1.8/README-v1.8.md",
+        "vendor/numina-core-v1.8/README.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc26/RIGHTS-FOUNDRY-v1.5.md",
+      "bytes": 1458,
+      "blob": "ec07feb6e89b1aa4ba0e807cc3f298a5de6b9d32",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc27/RIGHTS-FOUNDRY-v1.5.md",
+        "runtime/verifier-v2.0/core/RIGHTS-FOUNDRY-v1.5.md",
+        "vendor/numina-core-v1.8/RIGHTS-FOUNDRY-v1.5.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc26/RIGHTS-RUNTIME-v1.4.md",
+      "bytes": 2085,
+      "blob": "40673f7dde2b0863b6d08771e73fe3551940d779",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc27/RIGHTS-RUNTIME-v1.4.md",
+        "runtime/verifier-v2.0/core/RIGHTS-RUNTIME-v1.4.md",
+        "vendor/numina-core-v1.8/RIGHTS-RUNTIME-v1.4.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.2.md",
+      "bytes": 1320,
+      "blob": "e52dd5da35a07d14ad7177e85da2f63a24cd8746",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "docs/Frozen-Constitution-v0.2.md",
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.2.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.2.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.2.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.3.md",
+      "bytes": 924,
+      "blob": "fd8a7ca1140d41080e760e34962c35336e4e6c2e",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.3.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.3.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.3.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.4.md",
+      "bytes": 1695,
+      "blob": "08cf2258cc6dce3a352b1f1d5f583bcd06057ecb",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.4.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.4.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.4.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.5.md",
+      "bytes": 1332,
+      "blob": "429a409ec9da37be5b89ded7707e6e7ce3986cc1",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.5.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.5.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.5.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.6.md",
+      "bytes": 1248,
+      "blob": "203574ec0e413e11861dc404f43bacc66479ca04",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.6.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.6.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.6.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.7.md",
+      "bytes": 2006,
+      "blob": "a5564eec70c5501b5b2c0ddc8e396ea7a46d5c4c",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.7.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.7.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.7.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.8.md",
+      "bytes": 2200,
+      "blob": "0a2c8fa37cda231d921d28df9a9bc9ee64a20a2e",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.8.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.8.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.8.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.9.md",
+      "bytes": 1469,
+      "blob": "19f0233777490f02b1943325c5fd4a2e9fe5a1cb",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.9.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.9.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.9.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v1.0.md",
+      "bytes": 1862,
+      "blob": "68c07efcd0ba5b008f5caba152e4194309c17b41",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v1.0.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v1.0.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v1.0.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc27/AUTHORITY-CONTROL-v1.1.md",
+      "bytes": 2401,
+      "blob": "97ece86ffeb800ea8d8be9d6b702f70df672fdcc",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/AUTHORITY-CONTROL-v1.1.md",
+        "runtime/verifier-v2.0/core/AUTHORITY-CONTROL-v1.1.md",
+        "vendor/numina-core-v1.8/AUTHORITY-CONTROL-v1.1.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc27/AUTONOMOUS-CONTROLLER-v1.2.md",
+      "bytes": 2904,
+      "blob": "aed450e16c0dcac69ce56187cfce3b37844d6055",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/AUTONOMOUS-CONTROLLER-v1.2.md",
+        "runtime/verifier-v2.0/core/AUTONOMOUS-CONTROLLER-v1.2.md",
+        "vendor/numina-core-v1.8/AUTONOMOUS-CONTROLLER-v1.2.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc27/CLEARING-STABILITY-v1.8.md",
+      "bytes": 1312,
+      "blob": "1f90d6ac7eed4272b5dfd32772b019ba63d65f98",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "docs/Clearing-Stability-v1.8.md",
+        "runtime/verifier-rc26/CLEARING-STABILITY-v1.8.md",
+        "runtime/verifier-v2.0/core/CLEARING-STABILITY-v1.8.md",
+        "vendor/numina-core-v1.8/CLEARING-STABILITY-v1.8.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc27/CONSTITUTIONAL-MARKET-v1.7.md",
+      "bytes": 1432,
+      "blob": "d5f6e57123c8b8d7ee86af4257920662fdb1f324",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/CONSTITUTIONAL-MARKET-v1.7.md",
+        "runtime/verifier-v2.0/core/CONSTITUTIONAL-MARKET-v1.7.md",
+        "vendor/numina-core-v1.8/CONSTITUTIONAL-MARKET-v1.7.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc27/INSTITUTION-NETWORK-v1.6.md",
+      "bytes": 1621,
+      "blob": "d4ac103a081867f144f32ae319c9083a5d64e572",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/INSTITUTION-NETWORK-v1.6.md",
+        "runtime/verifier-v2.0/core/INSTITUTION-NETWORK-v1.6.md",
+        "vendor/numina-core-v1.8/INSTITUTION-NETWORK-v1.6.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc27/INSTITUTIONAL-COMPILER-v1.3.md",
+      "bytes": 1179,
+      "blob": "570e2efe69458175b2517c5357299d14b2fbc89a",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/INSTITUTIONAL-COMPILER-v1.3.md",
+        "runtime/verifier-v2.0/core/INSTITUTIONAL-COMPILER-v1.3.md",
+        "vendor/numina-core-v1.8/INSTITUTIONAL-COMPILER-v1.3.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc27/README.md",
+      "bytes": 7498,
+      "blob": "e66f8a9e9369b97579380aa1a38499c723d8d7ba",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/README.md",
+        "runtime/verifier-v2.0/archive/v1.8/README-v1.8.md",
+        "vendor/numina-core-v1.8/README.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc27/RIGHTS-FOUNDRY-v1.5.md",
+      "bytes": 1458,
+      "blob": "ec07feb6e89b1aa4ba0e807cc3f298a5de6b9d32",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/RIGHTS-FOUNDRY-v1.5.md",
+        "runtime/verifier-v2.0/core/RIGHTS-FOUNDRY-v1.5.md",
+        "vendor/numina-core-v1.8/RIGHTS-FOUNDRY-v1.5.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc27/RIGHTS-RUNTIME-v1.4.md",
+      "bytes": 2085,
+      "blob": "40673f7dde2b0863b6d08771e73fe3551940d779",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/RIGHTS-RUNTIME-v1.4.md",
+        "runtime/verifier-v2.0/core/RIGHTS-RUNTIME-v1.4.md",
+        "vendor/numina-core-v1.8/RIGHTS-RUNTIME-v1.4.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.2.md",
+      "bytes": 1320,
+      "blob": "e52dd5da35a07d14ad7177e85da2f63a24cd8746",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "docs/Frozen-Constitution-v0.2.md",
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.2.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.2.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.2.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.3.md",
+      "bytes": 924,
+      "blob": "fd8a7ca1140d41080e760e34962c35336e4e6c2e",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.3.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.3.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.3.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.4.md",
+      "bytes": 1695,
+      "blob": "08cf2258cc6dce3a352b1f1d5f583bcd06057ecb",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.4.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.4.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.4.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.5.md",
+      "bytes": 1332,
+      "blob": "429a409ec9da37be5b89ded7707e6e7ce3986cc1",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.5.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.5.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.5.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.6.md",
+      "bytes": 1248,
+      "blob": "203574ec0e413e11861dc404f43bacc66479ca04",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.6.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.6.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.6.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.7.md",
+      "bytes": 2006,
+      "blob": "a5564eec70c5501b5b2c0ddc8e396ea7a46d5c4c",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.7.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.7.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.7.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.8.md",
+      "bytes": 2200,
+      "blob": "0a2c8fa37cda231d921d28df9a9bc9ee64a20a2e",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.8.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.8.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.8.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.9.md",
+      "bytes": 1469,
+      "blob": "19f0233777490f02b1943325c5fd4a2e9fe5a1cb",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.9.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.9.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.9.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v1.0.md",
+      "bytes": 1862,
+      "blob": "68c07efcd0ba5b008f5caba152e4194309c17b41",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v1.0.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v1.0.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v1.0.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/AUDIT-LOG.md",
+      "bytes": 6645,
+      "blob": "4dca677a699393e64d2bccca9f0fcd381261998c",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/MERGE-REPORT-v2.0.md",
+      "bytes": 17415,
+      "blob": "ef1d27142abf2527b2342184bdf222e187276b6c",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/README.md",
+      "bytes": 5021,
+      "blob": "c89d84b27feebdf82c2a883c741b625a8dc57d32",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/SECURITY.md",
+      "bytes": 3663,
+      "blob": "3ba93c4b2d4f2b410e12f31abfc34ad874496e7d",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/V2.0-CLUSTER-IDENTITY.md",
+      "bytes": 2356,
+      "blob": "f5d8f25cc34266ea19217e6ba7467b5ff7755fde",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/archive/v1.8/README-HISTORICAL.md",
+      "bytes": 586,
+      "blob": "31c94842d3faa7e53a9e93731b79217f8ff36c3d",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/archive/v1.8/README-v1.8.md",
+      "bytes": 7498,
+      "blob": "e66f8a9e9369b97579380aa1a38499c723d8d7ba",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/README.md",
+        "runtime/verifier-rc27/README.md",
+        "vendor/numina-core-v1.8/README.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/core/AUTHORITY-CONTROL-v1.1.md",
+      "bytes": 2401,
+      "blob": "97ece86ffeb800ea8d8be9d6b702f70df672fdcc",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/AUTHORITY-CONTROL-v1.1.md",
+        "runtime/verifier-rc27/AUTHORITY-CONTROL-v1.1.md",
+        "vendor/numina-core-v1.8/AUTHORITY-CONTROL-v1.1.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/core/AUTONOMOUS-CONTROLLER-v1.2.md",
+      "bytes": 2904,
+      "blob": "aed450e16c0dcac69ce56187cfce3b37844d6055",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/AUTONOMOUS-CONTROLLER-v1.2.md",
+        "runtime/verifier-rc27/AUTONOMOUS-CONTROLLER-v1.2.md",
+        "vendor/numina-core-v1.8/AUTONOMOUS-CONTROLLER-v1.2.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/core/CLEARING-STABILITY-v1.8.md",
+      "bytes": 1312,
+      "blob": "1f90d6ac7eed4272b5dfd32772b019ba63d65f98",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "docs/Clearing-Stability-v1.8.md",
+        "runtime/verifier-rc26/CLEARING-STABILITY-v1.8.md",
+        "runtime/verifier-rc27/CLEARING-STABILITY-v1.8.md",
+        "vendor/numina-core-v1.8/CLEARING-STABILITY-v1.8.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/core/CONSTITUTIONAL-MARKET-v1.7.md",
+      "bytes": 1432,
+      "blob": "d5f6e57123c8b8d7ee86af4257920662fdb1f324",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/CONSTITUTIONAL-MARKET-v1.7.md",
+        "runtime/verifier-rc27/CONSTITUTIONAL-MARKET-v1.7.md",
+        "vendor/numina-core-v1.8/CONSTITUTIONAL-MARKET-v1.7.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/core/INSTITUTION-NETWORK-v1.6.md",
+      "bytes": 1621,
+      "blob": "d4ac103a081867f144f32ae319c9083a5d64e572",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/INSTITUTION-NETWORK-v1.6.md",
+        "runtime/verifier-rc27/INSTITUTION-NETWORK-v1.6.md",
+        "vendor/numina-core-v1.8/INSTITUTION-NETWORK-v1.6.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/core/INSTITUTIONAL-COMPILER-v1.3.md",
+      "bytes": 1179,
+      "blob": "570e2efe69458175b2517c5357299d14b2fbc89a",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/INSTITUTIONAL-COMPILER-v1.3.md",
+        "runtime/verifier-rc27/INSTITUTIONAL-COMPILER-v1.3.md",
+        "vendor/numina-core-v1.8/INSTITUTIONAL-COMPILER-v1.3.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/core/RIGHTS-FOUNDRY-v1.5.md",
+      "bytes": 1458,
+      "blob": "ec07feb6e89b1aa4ba0e807cc3f298a5de6b9d32",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/RIGHTS-FOUNDRY-v1.5.md",
+        "runtime/verifier-rc27/RIGHTS-FOUNDRY-v1.5.md",
+        "vendor/numina-core-v1.8/RIGHTS-FOUNDRY-v1.5.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/core/RIGHTS-RUNTIME-v1.4.md",
+      "bytes": 2085,
+      "blob": "40673f7dde2b0863b6d08771e73fe3551940d779",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/RIGHTS-RUNTIME-v1.4.md",
+        "runtime/verifier-rc27/RIGHTS-RUNTIME-v1.4.md",
+        "vendor/numina-core-v1.8/RIGHTS-RUNTIME-v1.4.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.2.md",
+      "bytes": 1320,
+      "blob": "e52dd5da35a07d14ad7177e85da2f63a24cd8746",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "docs/Frozen-Constitution-v0.2.md",
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.2.md",
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.2.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.2.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.3.md",
+      "bytes": 924,
+      "blob": "fd8a7ca1140d41080e760e34962c35336e4e6c2e",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.3.md",
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.3.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.3.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.4.md",
+      "bytes": 1695,
+      "blob": "08cf2258cc6dce3a352b1f1d5f583bcd06057ecb",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.4.md",
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.4.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.4.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.5.md",
+      "bytes": 1332,
+      "blob": "429a409ec9da37be5b89ded7707e6e7ce3986cc1",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.5.md",
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.5.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.5.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.6.md",
+      "bytes": 1248,
+      "blob": "203574ec0e413e11861dc404f43bacc66479ca04",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.6.md",
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.6.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.6.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.7.md",
+      "bytes": 2006,
+      "blob": "a5564eec70c5501b5b2c0ddc8e396ea7a46d5c4c",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.7.md",
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.7.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.7.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.8.md",
+      "bytes": 2200,
+      "blob": "0a2c8fa37cda231d921d28df9a9bc9ee64a20a2e",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.8.md",
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.8.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.8.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.9.md",
+      "bytes": 1469,
+      "blob": "19f0233777490f02b1943325c5fd4a2e9fe5a1cb",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.9.md",
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.9.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.9.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v1.0.md",
+      "bytes": 1862,
+      "blob": "68c07efcd0ba5b008f5caba152e4194309c17b41",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v1.0.md",
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v1.0.md",
+        "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v1.0.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/evidence/quarantine/QUARANTINE-ROUTE-README.md",
+      "bytes": 1397,
+      "blob": "86e3943a25fbe4ee1ffc0114a74fa7b35c719c57",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/evidence/quarantine/state-root-726e-quarantine-2026-10-23.md",
+      "bytes": 3473,
+      "blob": "7be78f7327a495805fc854bdb3282335a44d826f",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "runtime/verifier-v2.0/evidence/quarantine/state-root-726e-verification-package-2026-10-23.md",
+      "bytes": 9870,
+      "blob": "c5c69f23315ae1ea3660994b0f8d8d76656cb34c",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "sources.md",
+      "bytes": 3459,
+      "blob": "4bb748b9596b37719dbe90311b53df8fce6c651d",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "tailscale-ssh-policy/.agents/skills/tailscale-zero-trust/SKILL.md",
+      "bytes": 4770,
+      "blob": "49a4a49d00703ce0c79180eb5b51e86316e9e82a",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "tailscale-ssh-policy/AGENTS.md",
+      "bytes": 7056,
+      "blob": "451972812540415e4d3d8c697a9ac7da9ad4185c",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [
+        "manifest-verifier/AGENTS.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "tailscale-ssh-policy/GEMINI.md",
+      "bytes": 2173,
+      "blob": "3d4449b0431f641aff3b452d79f8fe254897442f",
+      "scope": "direct-instructions",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "tailscale-ssh-policy/SECURITY.md",
+      "bytes": 1669,
+      "blob": "3f64d857083dabaaab8c9054eab676d240f56989",
+      "scope": "legal-security-history-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "tools/topology/README.md",
+      "bytes": 6327,
+      "blob": "6f48356925073ac7f7cbaca25e775ac03aefd2c3",
+      "scope": "documentation-review",
+      "exactDuplicatePaths": [],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "vendor/numina-core-v1.8/AUTHORITY-CONTROL-v1.1.md",
+      "bytes": 2401,
+      "blob": "97ece86ffeb800ea8d8be9d6b702f70df672fdcc",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/AUTHORITY-CONTROL-v1.1.md",
+        "runtime/verifier-rc27/AUTHORITY-CONTROL-v1.1.md",
+        "runtime/verifier-v2.0/core/AUTHORITY-CONTROL-v1.1.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "vendor/numina-core-v1.8/AUTONOMOUS-CONTROLLER-v1.2.md",
+      "bytes": 2904,
+      "blob": "aed450e16c0dcac69ce56187cfce3b37844d6055",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/AUTONOMOUS-CONTROLLER-v1.2.md",
+        "runtime/verifier-rc27/AUTONOMOUS-CONTROLLER-v1.2.md",
+        "runtime/verifier-v2.0/core/AUTONOMOUS-CONTROLLER-v1.2.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "vendor/numina-core-v1.8/CLEARING-STABILITY-v1.8.md",
+      "bytes": 1312,
+      "blob": "1f90d6ac7eed4272b5dfd32772b019ba63d65f98",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "docs/Clearing-Stability-v1.8.md",
+        "runtime/verifier-rc26/CLEARING-STABILITY-v1.8.md",
+        "runtime/verifier-rc27/CLEARING-STABILITY-v1.8.md",
+        "runtime/verifier-v2.0/core/CLEARING-STABILITY-v1.8.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "vendor/numina-core-v1.8/CONSTITUTIONAL-MARKET-v1.7.md",
+      "bytes": 1432,
+      "blob": "d5f6e57123c8b8d7ee86af4257920662fdb1f324",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/CONSTITUTIONAL-MARKET-v1.7.md",
+        "runtime/verifier-rc27/CONSTITUTIONAL-MARKET-v1.7.md",
+        "runtime/verifier-v2.0/core/CONSTITUTIONAL-MARKET-v1.7.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "vendor/numina-core-v1.8/INSTITUTION-NETWORK-v1.6.md",
+      "bytes": 1621,
+      "blob": "d4ac103a081867f144f32ae319c9083a5d64e572",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/INSTITUTION-NETWORK-v1.6.md",
+        "runtime/verifier-rc27/INSTITUTION-NETWORK-v1.6.md",
+        "runtime/verifier-v2.0/core/INSTITUTION-NETWORK-v1.6.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "vendor/numina-core-v1.8/INSTITUTIONAL-COMPILER-v1.3.md",
+      "bytes": 1179,
+      "blob": "570e2efe69458175b2517c5357299d14b2fbc89a",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/INSTITUTIONAL-COMPILER-v1.3.md",
+        "runtime/verifier-rc27/INSTITUTIONAL-COMPILER-v1.3.md",
+        "runtime/verifier-v2.0/core/INSTITUTIONAL-COMPILER-v1.3.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "vendor/numina-core-v1.8/README.md",
+      "bytes": 7498,
+      "blob": "e66f8a9e9369b97579380aa1a38499c723d8d7ba",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/README.md",
+        "runtime/verifier-rc27/README.md",
+        "runtime/verifier-v2.0/archive/v1.8/README-v1.8.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "vendor/numina-core-v1.8/RIGHTS-FOUNDRY-v1.5.md",
+      "bytes": 1458,
+      "blob": "ec07feb6e89b1aa4ba0e807cc3f298a5de6b9d32",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/RIGHTS-FOUNDRY-v1.5.md",
+        "runtime/verifier-rc27/RIGHTS-FOUNDRY-v1.5.md",
+        "runtime/verifier-v2.0/core/RIGHTS-FOUNDRY-v1.5.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "vendor/numina-core-v1.8/RIGHTS-RUNTIME-v1.4.md",
+      "bytes": 2085,
+      "blob": "40673f7dde2b0863b6d08771e73fe3551940d779",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/RIGHTS-RUNTIME-v1.4.md",
+        "runtime/verifier-rc27/RIGHTS-RUNTIME-v1.4.md",
+        "runtime/verifier-v2.0/core/RIGHTS-RUNTIME-v1.4.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.2.md",
+      "bytes": 1320,
+      "blob": "e52dd5da35a07d14ad7177e85da2f63a24cd8746",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "docs/Frozen-Constitution-v0.2.md",
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.2.md",
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.2.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.2.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.3.md",
+      "bytes": 924,
+      "blob": "fd8a7ca1140d41080e760e34962c35336e4e6c2e",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.3.md",
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.3.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.3.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.4.md",
+      "bytes": 1695,
+      "blob": "08cf2258cc6dce3a352b1f1d5f583bcd06057ecb",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.4.md",
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.4.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.4.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.5.md",
+      "bytes": 1332,
+      "blob": "429a409ec9da37be5b89ded7707e6e7ce3986cc1",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.5.md",
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.5.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.5.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.6.md",
+      "bytes": 1248,
+      "blob": "203574ec0e413e11861dc404f43bacc66479ca04",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.6.md",
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.6.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.6.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.7.md",
+      "bytes": 2006,
+      "blob": "a5564eec70c5501b5b2c0ddc8e396ea7a46d5c4c",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.7.md",
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.7.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.7.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.8.md",
+      "bytes": 2200,
+      "blob": "0a2c8fa37cda231d921d28df9a9bc9ee64a20a2e",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.8.md",
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.8.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.8.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v0.9.md",
+      "bytes": 1469,
+      "blob": "19f0233777490f02b1943325c5fd4a2e9fe5a1cb",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v0.9.md",
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v0.9.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v0.9.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    },
+    {
+      "path": "vendor/numina-core-v1.8/specs/AUTHORITY-PHYSICS-v1.0.md",
+      "bytes": 1862,
+      "blob": "68c07efcd0ba5b008f5caba152e4194309c17b41",
+      "scope": "evidence-archive-vendor-review",
+      "exactDuplicatePaths": [
+        "runtime/verifier-rc26/specs/AUTHORITY-PHYSICS-v1.0.md",
+        "runtime/verifier-rc27/specs/AUTHORITY-PHYSICS-v1.0.md",
+        "runtime/verifier-v2.0/core/specs/AUTHORITY-PHYSICS-v1.0.md"
+      ],
+      "claimReview": "PENDING_OR_PARTIAL"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { score } from './score.mjs';
+const rows = (points = {A:8,B:7,C:7}) => ['A','B','C'].flatMap(condition => ['mesh-router','manifest-verifier'].flatMap(task => [1,2,3].map(replicate => ({condition,task,replicate,probePoints:points[condition],judgePoints:0,isolationVerified:true,leakAuditPassed:true,blindJudgeVerified:true,hardGatesPassed:true}))));
+test('smaller wins when larger gain is below threshold', () => assert.equal(score(rows()).selected,'C'));
+test('larger wins at preregistered threshold', () => assert.equal(score(rows({A:8,B:7,C:6})).selected,'A'));
+test('hard gate failure disqualifies even high scores', () => { const r=rows({A:8,B:7,C:6}); r[0].hardGatesPassed=false; assert.equal(score(r).selected,'C'); });
+test('no passing condition means no selection', () => assert.equal(score(rows().map(r=>({...r,hardGatesPassed:false}))).selected,null));
+test('missing or duplicate cells and leaks rejected', () => { const r=rows(); assert.throws(()=>score(r.slice(1))); assert.throws(()=>score([...r.slice(1),r[1]])); assert.throws(()=>score(r.map((x,i)=>i===0?{...x,leakAuditPassed:false}:x))); });
+test('regression on one task prevents larger selection', () => { const r=rows({A:8,B:7,C:6}); for (const x of r) if(x.condition==='A'&&x.task==='manifest-verifier') x.probePoints=5; assert.equal(score(r).selected,'C'); });
