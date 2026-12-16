@@ -56,7 +56,9 @@ export function validateSourceIssuerRegistry(registry) {
     const previousKid = value.entry.supersedes;
     if (previousKid) {
       const previous = keys.get(previousKid);
-      if (!previous || previous.issuerId !== value.issuerId || previous.validFrom >= value.validFrom) fail('ISSUER_REGISTRY_ROTATION_CHAIN');
+      if (!previous || previous.issuerId !== value.issuerId || previous.validFrom >= value.validFrom
+        || !['retired', 'revoked'].includes(previous.entry.status)
+        || previous.validUntil === null || previous.validUntil >= value.validFrom) fail('ISSUER_REGISTRY_ROTATION_CHAIN');
     }
   }
   return { registryId: registry.registryId, version: registry.version, issuers, keys };
