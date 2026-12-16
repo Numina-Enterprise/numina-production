@@ -14,7 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { exportCompositeKeyFile } from '../src/keys.mjs';
 import { signEnvelope } from '../src/envelope.mjs';
-import { archiveKeyFromSeed, sealArchive, exportArchiveKeyFile } from '../src/archive.mjs';
+import { archiveKeyFromSeed, sealArchive } from '../src/archive.mjs';
 import { toBase64 } from '../src/canonical.mjs';
 import { blankEnvelope, compositePerson, legacyPerson, policyDocument, evidenceLog } from './helpers.mjs';
 
