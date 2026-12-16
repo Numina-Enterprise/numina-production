@@ -28,7 +28,7 @@ Usage:
   seal sign --provenance <file> --key <file> [--key <file> ...] --out <file> [--deterministic]
   seal sign --governance <file> --key <file> [--key <file> ...] --out <file> [--deterministic]
   seal archive --batch <file> --key <file> [--key <file> ...] --out <file> --batch-id <id> [--signed-at <iso>] [--threshold <k>] [--deterministic]
-  seal archive-verify --archive <file> --batch <file> [--policy <file>]
+  seal archive-verify --archive <file> --batch <file> --policy <trusted-archive-policy.json>
 
 --legacy accepts Ed25519-only signatures and prints verdict: legacy.
 Without --legacy those signatures are rejected. They are never treated as valid.
