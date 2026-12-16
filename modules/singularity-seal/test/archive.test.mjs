@@ -81,7 +81,7 @@ test('archive threshold counts distinct people under trusted policy', () => {
 
 test('archive verifier fails closed without independently trusted policy', () => {
   const records = batch();
-  const attacker = archiveKeyFromSeed({ signerId: 'self-appointed-authority', seed: Buffer.alloc(32, 31) });
+  const attacker = archiveKeyFromSeed({ signerId: 'numina-authority', seed: Buffer.alloc(32, 31) });
   const archive = sealArchive(records, [attacker], {
     batchId: 'self-authorized', signedAt: '2026-11-26T00:00:00.000Z', deterministic: true,
   });
