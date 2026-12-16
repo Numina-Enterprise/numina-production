@@ -102,6 +102,12 @@
         "ubuntu-24.04"
       ],
       "purpose": "Nonproduction Numina model foundry validation; no signing, secrets, cloud or treasury access"
+    },
+    "singularity-seal.yml": {
+      "targets": [
+        "ubuntu-24.04"
+      ],
+      "purpose": "Isolated nonproduction Singularity Seal test, package, and signed evidence validation; no operational signing keys, secrets, deployment, or treasury access"
     }
   }
 }
