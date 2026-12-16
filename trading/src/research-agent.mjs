@@ -17,7 +17,7 @@ function normalizeFinding(channel, finding, now) {
   }
   return {
     channel,
-    status: 'VERIFIED_SOURCE_PRESENT',
+    status: 'SOURCE_FIELDS_PRESENT',
     instrument: isNonEmptyString(finding.instrument) ? finding.instrument : null,
     claim: finding.claim,
     evidence,
@@ -45,20 +45,20 @@ export async function runResearch({ collectors = {}, now = new Date().toISOStrin
         status: findings.length ? 'COLLECTED' : 'NO_FINDINGS',
         findings
       };
-    } catch (error) {
+    } catch {
       channelResults[channel] = {
         status: 'COLLECTOR_ERROR',
-        error: error instanceof Error ? error.message : 'unknown collector error',
+        error: 'collector failed; raw error details suppressed',
         findings: []
       };
     }
   }
 
-  const verified = RESEARCH_CHANNELS.flatMap(channel =>
-    channelResults[channel].findings.filter(item => item.status === 'VERIFIED_SOURCE_PRESENT')
+  const sourceFieldsPresent = RESEARCH_CHANNELS.flatMap(channel =>
+    channelResults[channel].findings.filter(item => item.status === 'SOURCE_FIELDS_PRESENT')
   );
   const ideas = [];
-  for (const finding of verified) {
+  for (const finding of sourceFieldsPresent) {
     const hypothesis = finding.hypothesis;
     if (!hypothesis || !isNonEmptyString(finding.instrument) ||
         !isNonEmptyString(hypothesis.thesis) || !isNonEmptyString(hypothesis.invalidation)) continue;
@@ -77,11 +77,11 @@ export async function runResearch({ collectors = {}, now = new Date().toISOStrin
     schema: 'numina.trading.research-report.v1',
     generatedAt: now,
     channels: channelResults,
-    verifiedFindingCount: verified.length,
+    sourceFieldsPresentCount: sourceFieldsPresent.length,
     notVerifiedCount: RESEARCH_CHANNELS.flatMap(channel =>
       channelResults[channel].findings.filter(item => item.status === 'NOT_VERIFIED')
     ).length,
     proposals: ideas,
-    proposalsNote: 'Proposals are hypotheses for review, not trade instructions or evidence of expected returns.'
+    proposalsNote: 'Source fields are syntactically present; source authenticity is not established. Proposals are hypotheses for review, not trade instructions or evidence of expected returns.'
   });
 }
