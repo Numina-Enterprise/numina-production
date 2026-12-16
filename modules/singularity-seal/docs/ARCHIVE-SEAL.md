@@ -14,7 +14,7 @@ Archive Seal is the backup product from the 26 November 2026 memo. It takes a ba
 1. Provenance manifests (`schemaVersion` `numina-provenance-manifest-v1`) whose `multiSignature` Ed25519 signatures verify over the repository transcript.
 2. Evidence receipts of the shape in `scripts/trusted-release-evidence.mjs`: `algorithm` `Ed25519`, base64 raw public key, base64 signature over the canonical `{artifact_type, key_id, payload}`, and `key_id` equal to the first 24 hex characters of SHA-256(public key).
 
-Any other record is rejected. A batch that fails its embedded Ed25519 checks is not sealed.
+Any other record is rejected. A batch that fails its embedded Ed25519 checks is not sealed. These embedded checks establish signature integrity against the public key carried by each record; by themselves they do not establish that the key belongs to an authorized source issuer. The Archive Seal trust policy authenticates archive signers, not the issuers of the input records. Deployments that require source-issuer authorization must authenticate those input keys through a separate trusted registry or release-verification gate before sealing or accepting the batch.
 
 ## Tree
 
