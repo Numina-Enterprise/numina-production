@@ -26,20 +26,32 @@ export function evaluateProposal(proposal, {
   const reject = reason => Object.freeze({ allowed: false, mode: 'NONE', reason });
   if (!policy || policy.liveTradingEnabled !== false) return reject(REASONS.LIVE_DISABLED);
   if (policy.paperTradingEnabled !== true) return reject(REASONS.PAPER_DISABLED);
-  if (!Number.isFinite(policy.maxLossPct) || policy.maxLossPct < 0 ||
+  if (!Number.isFinite(now) || !Number.isFinite(policy.maxLossPct) || policy.maxLossPct < 0 ||
       !Number.isFinite(policy.maxExposureUsd) || policy.maxExposureUsd < 0 ||
       !Number.isFinite(policy.maxEvidenceAgeMs) || policy.maxEvidenceAgeMs < 0) {
     return reject(REASONS.INVALID_METRIC);
   }
   if (!proposal || typeof proposal !== 'object') return reject('proposal is required');
   if (proposal.status !== 'RESEARCH_PROPOSAL_NOT_AN_ORDER') return reject('proposal status is not eligible');
-  if (typeof verifyEvidence !== 'function' || verifyEvidence(proposal.evidence) !== true) {
-    return reject(REASONS.EVIDENCE_REQUIRED);
+
+  let evidenceVerified = false;
+  try {
+    evidenceVerified = typeof verifyEvidence === 'function' &&
+      verifyEvidence(proposal.evidence) === true;
+  } catch {
+    evidenceVerified = false;
   }
-  if (typeof verifyVerifierApproval !== 'function' ||
-      verifyVerifierApproval(proposal.verifierReceipt, proposal) !== true) {
-    return reject(REASONS.VERIFIER_REQUIRED);
+  if (!evidenceVerified) return reject(REASONS.EVIDENCE_REQUIRED);
+
+  let verifierApproved = false;
+  try {
+    verifierApproved = typeof verifyVerifierApproval === 'function' &&
+      verifyVerifierApproval(proposal.verifierReceipt, proposal) === true;
+  } catch {
+    verifierApproved = false;
   }
+  if (!verifierApproved) return reject(REASONS.VERIFIER_REQUIRED);
+
   if (typeof proposal.instrument !== 'string' || !proposal.instrument.trim()) return reject(REASONS.INSTRUMENT_REQUIRED);
 
   const lossPct = proposal.risk?.maxLossPct;
