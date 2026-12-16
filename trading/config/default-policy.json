@@ -1,0 +1,9 @@
+{
+  "schema": "numina.trading.risk-policy.v1",
+  "paperTradingEnabled": false,
+  "liveTradingEnabled": false,
+  "maxLossPct": 1,
+  "maxExposureUsd": 1000,
+  "maxEvidenceAgeMs": 900000,
+  "note": "Default deny. Paper trading must be explicitly enabled by a separately reviewed configuration. Live trading is not implemented."
+}
