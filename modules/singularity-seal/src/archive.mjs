@@ -18,7 +18,7 @@ import { ed25519KeyFromRawPublic, verifyEd25519 } from './ed25519.mjs';
 import { verifyManifestEd25519 } from './provenance.mjs';
 
 const ARCHIVE = OBJECTS['archive-seal'];
-const ARCHIVE_PREFIX = Buffer.from('ARCHIVE-SEAL-V1\\n', 'utf8');
+const ARCHIVE_PREFIX = Buffer.from('ARCHIVE-SEAL-V1\n', 'utf8');
 
 export function generateArchiveKey({ signerId } = {}) {
   if (typeof signerId !== 'string' || signerId.length === 0) throw new Error('SIGNER_ID_REQUIRED');
