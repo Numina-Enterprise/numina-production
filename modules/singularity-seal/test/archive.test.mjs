@@ -7,8 +7,10 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { ml_dsa65 } from '@noble/post-quantum/ml-dsa.js';
 import { sealArchive, verifyArchive, archiveKeyFromSeed } from '../src/archive.mjs';
-import { toBase64 } from '../src/canonical.mjs';
+import { canonicalBytes, toBase64 } from '../src/canonical.mjs';
+import { OBJECTS } from '../src/meta.mjs';
 import { evidenceLog, provenanceRecord, legacyPerson } from './helpers.mjs';
 
 function batch() {
@@ -109,6 +111,31 @@ test('archive threshold must match the externally trusted threshold', () => {
   assert.equal(result.ok, false);
   assert.ok(result.reasons.includes('ARCHIVE_THRESHOLD_POLICY_MISMATCH'));
   assert.equal(result.threshold.k, 2);
+});
+
+test('archive verifier rejects valid signatures over unsupported v1 metadata', () => {
+  const records = batch();
+  const key = archiveKeyFromSeed({ signerId: 'authority', seed: Buffer.alloc(32, 61) });
+  const original = sealArchive(records, [key], {
+    batchId: 'metadata-binding', signedAt: '2026-11-26T00:00:00.000Z', deterministic: true,
+  });
+  const { signatures, ...body } = structuredClone(original);
+  body.hash = 'sha512';
+  const message = Buffer.concat([
+    Buffer.from('ARCHIVE-SEAL-V1\n', 'utf8'),
+    canonicalBytes(body),
+  ]);
+  const signature = Buffer.from(ml_dsa65.sign(message, key.secretKey, {
+    context: Buffer.from(OBJECTS['archive-seal'].ctx, 'utf8'),
+    extraEntropy: false,
+  }));
+  const malformedButSigned = {
+    ...body,
+    signatures: [{ ...signatures[0], sig: toBase64(signature) }],
+  };
+  const result = verifyArchive(malformedButSigned, records, { policy: policy([key]) });
+  assert.equal(result.ok, false);
+  assert.ok(result.reasons.includes('ARCHIVE_METADATA'));
 });
 
 test('archive policy rejects duplicate identities and key substitution', () => {
