@@ -14,13 +14,48 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { exportCompositeKeyFile } from '../src/keys.mjs';
 import { signEnvelope } from '../src/envelope.mjs';
-import { blankEnvelope, compositePerson, legacyPerson, policyDocument } from './helpers.mjs';
+import { archiveKeyFromSeed, sealArchive, exportArchiveKeyFile } from '../src/archive.mjs';
+import { toBase64 } from '../src/canonical.mjs';
+import { blankEnvelope, compositePerson, legacyPerson, policyDocument, evidenceLog } from './helpers.mjs';
 
 const bin = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../bin/seal.mjs');
 
 function run(args) {
   return spawnSync(process.execPath, [bin, ...args], { encoding: 'utf8' });
 }
+
+test('archive-verify CLI requires external policy and accepts trusted archive', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'seal-archive-cli-'));
+  try {
+    const key = archiveKeyFromSeed({ signerId: 'authority', seed: Buffer.alloc(32, 71) });
+    const records = [evidenceLog({ artifact: 'cli-test' }, Buffer.alloc(32, 72))];
+    const archive = sealArchive(records, [key], {
+      batchId: 'cli-archive', signedAt: '2026-11-26T00:00:00.000Z', deterministic: true,
+    });
+    const archivePath = path.join(dir, 'archive.json');
+    const batchPath = path.join(dir, 'batch.json');
+    const policyPath = path.join(dir, 'trusted-policy.json');
+    writeFileSync(archivePath, JSON.stringify(archive));
+    writeFileSync(batchPath, JSON.stringify(records));
+    writeFileSync(policyPath, JSON.stringify({
+      v: 1,
+      threshold: { k: 1 },
+      signers: [{ signerId: key.signerId, kid: key.kid, publicKey: toBase64(key.publicKey) }],
+    }));
+    const missing = run(['archive-verify', '--archive', archivePath, '--batch', batchPath]);
+    assert.equal(missing.status, 1);
+    assert.match(missing.stdout, /ARCHIVE_POLICY_REQUIRED/);
+    const accepted = run([
+      'archive-verify', '--archive', archivePath, '--batch', batchPath, '--policy', policyPath,
+    ]);
+    assert.equal(accepted.status, 0, accepted.stdout + accepted.stderr);
+    assert.match(accepted.stdout, /product: archive-seal/);
+    assert.match(accepted.stdout, /verdict: valid/);
+    assert.match(accepted.stdout, /1 of 1 distinct signers/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
 
 test('version and help credit the author and operator', () => {
   const version = run(['--version']);
