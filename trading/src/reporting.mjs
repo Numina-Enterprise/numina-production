@@ -6,9 +6,11 @@ export function buildResearchBrief(report) {
     '# Numina Market Research Brief',
     '',
     '- Generated: ' + report.generatedAt,
-    '- Verified source findings: ' + report.verifiedFindingCount,
+    '- Findings with syntactically present source fields: ' + report.sourceFieldsPresentCount,
     '- Unverified findings: ' + report.notVerifiedCount,
     '- Proposals: ' + report.proposals.length,
+    '',
+    '> Source fields are not proof of source authenticity.',
     '',
     '## Channel status'
   ];
