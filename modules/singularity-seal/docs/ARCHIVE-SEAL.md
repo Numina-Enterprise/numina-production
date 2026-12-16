@@ -30,7 +30,7 @@ The signed bytes are the ASCII prefix `ARCHIVE-SEAL-V1\n` plus the canonical JSO
 
 Each archive signature carries `signerId`, `kid` (SHA-256 of the 1,952-byte ML-DSA-65 public key), the public key, and the signature. The verifier checks `kid` against the public key and requires an independently provisioned trust policy. The policy is not read from the archive. It must have `v: 1`, `threshold: { k }`, and `signers: [{ signerId, kid, publicKey }]`. The verifier binds each signer ID to the exact public-key bytes and fingerprint in that policy; a self-presented key cannot authorize itself. Missing or malformed policy fails closed.
 
-The archive's signed `threshold.k` must exactly equal the external policy threshold. Threshold acceptance is calculated using the policy value, never the archive value. Duplicate signer IDs or key fingerprints in the policy are rejected.
+The archive's signed `threshold.k` must exactly equal the external policy threshold. Threshold acceptance is calculated using the policy value, never the archive value. Duplicate signer IDs or key fingerprints in the policy are rejected. The verifier also enforces the v1 product, suite, SHA-256 algorithm, leaf/node domain tags, odd-node rule, non-empty batch ID and timestamp, and positive integer leaf count; a valid signature over unsupported metadata is still rejected.
 
 Example:
 
