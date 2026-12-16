@@ -1,0 +1,7 @@
+{
+  "schema": "numina.source-issuer-registry.v1",
+  "registryId": "numina-production-source-issuers",
+  "version": 1,
+  "issuedAt": "2026-12-16T00:00:00.000Z",
+  "issuers": []
+}
