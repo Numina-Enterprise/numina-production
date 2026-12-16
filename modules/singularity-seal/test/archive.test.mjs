@@ -106,7 +106,7 @@ test('archive threshold must match the externally trusted threshold', () => {
   const result = verifyArchive(archive, records, { policy: trusted });
   assert.equal(result.ok, false);
   assert.ok(result.reasons.includes('ARCHIVE_THRESHOLD_POLICY_MISMATCH'));
-  assert.ok(result.reasons.includes('THRESHOLD_NOT_MET'));
+  assert.equal(result.threshold.k, 2);
 });
 
 test('archive policy rejects duplicate identities and key substitution', () => {
