@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://numinalabs.xyz/schemas/numina-source-issuer-registry-v1.schema.json",
+  "title": "Numina Source Issuer Registry v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "registryId", "version", "issuedAt", "issuers"],
+  "properties": {
+    "schema": { "const": "numina.source-issuer-registry.v1" },
+    "registryId": { "type": "string", "minLength": 1 },
+    "version": { "type": "integer", "minimum": 1 },
+    "issuedAt": { "type": "string", "format": "date-time" },
+    "issuers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["issuerId", "displayName", "keys"],
+        "properties": {
+          "issuerId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]{2,127}$" },
+          "displayName": { "type": "string", "minLength": 1 },
+          "keys": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["algorithm", "kid", "publicKey", "status", "validFrom"],
+              "properties": {
+                "algorithm": { "const": "Ed25519" },
+                "kid": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+                "publicKey": { "type": "string", "contentEncoding": "base64" },
+                "status": { "enum": ["active", "retired", "revoked"] },
+                "validFrom": { "type": "string", "format": "date-time" },
+                "validUntil": { "type": ["string", "null"], "format": "date-time" },
+                "revokedAt": { "type": ["string", "null"], "format": "date-time" },
+                "revocationReason": { "type": ["string", "null"] },
+                "supersedes": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" }
+              },
+              "allOf": [
+                {
+                  "if": { "properties": { "status": { "const": "revoked" } } },
+                  "then": { "required": ["revokedAt", "revocationReason"] }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -29,3 +29,4 @@ export {
   loadArchiveKeyFile,
 } from './archive.mjs';
 export { ed25519FromSeed, assertEd25519NotPinned, PINNED_AUTHORITY_PUBLIC_KEY_PEM, PINNED_GUARDIAN_PUBLIC_KEY_PEM, rawPublicKeyFromPem } from './ed25519.mjs';
+\nexport { validateSourceIssuerRegistry, authorizeSourceIssuerKey } from './issuer-registry.mjs';\n

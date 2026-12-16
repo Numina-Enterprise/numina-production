@@ -41,7 +41,7 @@ node bin/seal.mjs verify --envelope envelope.json --policy policy.json
 node bin/seal.mjs verify --envelope envelope.json --policy policy.json --legacy
 node bin/seal.mjs verify --provenance manifest.json --seal seal.json --policy policy.json
 node bin/seal.mjs archive --batch logs.json --key archive-key.json --batch-id batch-1 --out archive.json
-node bin/seal.mjs archive-verify --archive archive.json --batch logs.json
+node bin/seal.mjs archive-verify --archive archive.json --batch logs.json --policy trusted-archive-policy.json
 ```
 
 `--version` and `--help` print the author and operator lines. The verifier prints one line per signer and a threshold line that counts distinct people, not algorithms. Exit 0 means `valid` or explicit `legacy`. Exit 1 means rejected. Exit 2 means a usage error.

@@ -33,13 +33,7 @@ export function archiveKeyFromSeed({ signerId, seed }) {
   const generated = ml_dsa65.keygen(seedBuf);
   const publicKey = Buffer.from(generated.publicKey);
   if (publicKey.length !== ML_DSA_PUBLIC_BYTES) throw new Error('ML_DSA_PUBLIC_KEY_LENGTH');
-  return {
-    signerId,
-    seed: seedBuf,
-    secretKey: generated.secretKey,
-    publicKey,
-    kid: sha256Hex(publicKey),
-  };
+  return { signerId, seed: seedBuf, secretKey: generated.secretKey, publicKey, kid: sha256Hex(publicKey) };
 }
 
 function nodeHash(left, right) {
@@ -67,17 +61,11 @@ export function leafHash(record) {
 }
 
 function evidencePreimage(record) {
-  return canonicalBytes({
-    artifact_type: record.artifact_type,
-    key_id: record.key_id,
-    payload: record.payload,
-  });
+  return canonicalBytes({ artifact_type: record.artifact_type, key_id: record.key_id, payload: record.payload });
 }
 
 export function verifyEmbeddedEd25519(record) {
-  if (record && record.schemaVersion === 'numina-provenance-manifest-v1') {
-    return verifyManifestEd25519(record);
-  }
+  if (record && record.schemaVersion === 'numina-provenance-manifest-v1') return verifyManifestEd25519(record);
   if (record && record.algorithm === 'Ed25519' && record.artifact_type && record.key_id && record.payload && record.public_key && record.signature) {
     try {
       const raw = fromBase64(record.public_key, 'public_key');
@@ -98,64 +86,67 @@ function signedBytes(body) {
   return Buffer.concat([ARCHIVE_PREFIX, canonicalBytes(body)]);
 }
 
+/**
+ * Archive trust policy is an independently provisioned trust anchor.
+ * Shape: { v: 1, threshold: { k }, signers: [{ signerId, kid, publicKey }] }.
+ * Do not load this document from the archive being verified.
+ */
+function normalizeArchivePolicy(policy) {
+  if (!policy || typeof policy !== 'object' || Array.isArray(policy)) throw new Error('ARCHIVE_POLICY_REQUIRED');
+  if (policy.v !== 1 || !Array.isArray(policy.signers)) throw new Error('ARCHIVE_POLICY_INVALID');
+  const k = policy.threshold?.k;
+  if (!Number.isInteger(k) || k < 1 || k > policy.signers.length) throw new Error('ARCHIVE_POLICY_THRESHOLD');
+  const signers = new Map();
+  const kids = new Set();
+  for (const entry of policy.signers) {
+    if (!entry || typeof entry.signerId !== 'string' || !entry.signerId || typeof entry.kid !== 'string' || typeof entry.publicKey !== 'string') {
+      throw new Error('ARCHIVE_POLICY_SIGNER_FIELDS');
+    }
+    if (signers.has(entry.signerId)) throw new Error('ARCHIVE_POLICY_DUPLICATE_SIGNER');
+    const publicKey = fromBase64(entry.publicKey, 'policy.publicKey');
+    if (publicKey.length !== ML_DSA_PUBLIC_BYTES) throw new Error('ARCHIVE_POLICY_KEY_LENGTH');
+    const kid = sha256Hex(publicKey);
+    if (entry.kid !== kid) throw new Error('ARCHIVE_POLICY_KID_MISMATCH');
+    if (kids.has(kid)) throw new Error('ARCHIVE_POLICY_DUPLICATE_KID');
+    kids.add(kid);
+    signers.set(entry.signerId, { signerId: entry.signerId, kid, publicKey });
+  }
+  return { k, signers };
+}
+
 export function sealArchive(records, keys, { batchId, signedAt, thresholdK, deterministic = false } = {}) {
   if (!Array.isArray(records) || records.length === 0) throw new Error('EMPTY_BATCH');
   if (!Array.isArray(keys) || keys.length === 0) throw new Error('SIGNERS_REQUIRED');
   if (typeof batchId !== 'string' || batchId.length === 0) throw new Error('BATCH_ID_REQUIRED');
   const embedded = records.map((record) => verifyEmbeddedEd25519(record));
-  if (embedded.some((item) => !item.ok)) {
-    throw new Error('ED25519_LOG_FAILED');
-  }
+  if (embedded.some((item) => !item.ok)) throw new Error('ED25519_LOG_FAILED');
   const leaves = records.map((record) => leafHash(record));
   const tree = merkle(leaves);
   const k = thresholdK ?? keys.length;
   if (!Number.isInteger(k) || k < 1 || k > keys.length) throw new Error('ARCHIVE_THRESHOLD');
   const body = {
-    v: 1,
-    product: 'archive-seal',
-    objectType: ARCHIVE.objectType,
-    suite: ARCHIVE_SUITE,
-    ctx: ARCHIVE.ctx,
-    batchId,
-    signedAt: signedAt ?? new Date().toISOString(),
-    hash: 'sha256',
-    leafDomain: '00',
-    nodeDomain: '01',
-    oddNode: 'duplicate-last',
-    leafCount: records.length,
-    leafHashes: leaves.map((leaf) => leaf.toString('hex')),
-    merkleRoot: tree.root.toString('hex'),
-    threshold: { k },
+    v: 1, product: 'archive-seal', objectType: ARCHIVE.objectType, suite: ARCHIVE_SUITE,
+    ctx: ARCHIVE.ctx, batchId, signedAt: signedAt ?? new Date().toISOString(),
+    hash: 'sha256', leafDomain: '00', nodeDomain: '01', oddNode: 'duplicate-last',
+    leafCount: records.length, leafHashes: leaves.map((leaf) => leaf.toString('hex')),
+    merkleRoot: tree.root.toString('hex'), threshold: { k },
   };
   const message = signedBytes(body);
   const ctx = Buffer.from(ARCHIVE.ctx, 'utf8');
   const signatures = keys.map((key) => {
     const sig = Buffer.from(ml_dsa65.sign(message, key.secretKey, {
-      context: ctx,
-      extraEntropy: deterministic ? false : undefined,
+      context: ctx, extraEntropy: deterministic ? false : undefined,
     }));
     if (sig.length !== ML_DSA_SIGNATURE_BYTES) throw new Error('ML_DSA_SIGNATURE_LENGTH');
-    return {
-      v: 1,
-      suite: ARCHIVE_SUITE,
-      signerId: key.signerId,
-      kid: key.kid,
-      publicKey: toBase64(key.publicKey),
-      sig: toBase64(sig),
-    };
+    return { v: 1, suite: ARCHIVE_SUITE, signerId: key.signerId, kid: key.kid, publicKey: toBase64(key.publicKey), sig: toBase64(sig) };
   });
   return { ...body, signatures };
 }
 
-function verifyArchiveSignature(block, message, policy) {
+function verifyArchiveSignature(block, message, trustedSigners) {
   const base = {
-    signerId: block?.signerId ?? null,
-    suite: block?.suite ?? null,
-    kid: block?.kid ?? null,
-    accepted: false,
-    counts: 0,
-    components: { 'ml-dsa-65': 'fail' },
-    verdict: 'invalid',
+    signerId: block?.signerId ?? null, suite: block?.suite ?? null, kid: block?.kid ?? null,
+    accepted: false, counts: 0, components: { 'ml-dsa-65': 'fail' }, verdict: 'invalid',
   };
   if (!block || block.v !== 1 || block.suite !== ARCHIVE_SUITE) return { ...base, reason: 'ARCHIVE_SIGNATURE_SUITE' };
   if (typeof block.signerId !== 'string' || typeof block.kid !== 'string') return { ...base, reason: 'ARCHIVE_SIGNATURE_FIELDS' };
@@ -167,15 +158,11 @@ function verifyArchiveSignature(block, message, policy) {
   } catch (error) {
     return { ...base, reason: error.message };
   }
-  if (publicKey.length !== ML_DSA_PUBLIC_BYTES || sig.length !== ML_DSA_SIGNATURE_BYTES) {
-    return { ...base, reason: 'ARCHIVE_SIGNATURE_LENGTH' };
-  }
+  if (publicKey.length !== ML_DSA_PUBLIC_BYTES || sig.length !== ML_DSA_SIGNATURE_BYTES) return { ...base, reason: 'ARCHIVE_SIGNATURE_LENGTH' };
   const kid = sha256Hex(publicKey);
   if (block.kid !== kid) return { ...base, reason: 'ARCHIVE_KID_MISMATCH' };
-  if (policy) {
-    const allowed = policy.signers?.find((signer) => signer.signerId === block.signerId && signer.kid === kid);
-    if (!allowed) return { ...base, reason: 'UNKNOWN_SIGNER' };
-  }
+  const trusted = trustedSigners.get(block.signerId);
+  if (!trusted || trusted.kid !== kid || !trusted.publicKey.equals(publicKey)) return { ...base, reason: 'UNKNOWN_OR_MISMATCHED_SIGNER' };
   let ok = false;
   try {
     ok = ml_dsa65.verify(sig, message, publicKey, { context: Buffer.from(ARCHIVE.ctx, 'utf8') });
@@ -183,42 +170,55 @@ function verifyArchiveSignature(block, message, policy) {
     ok = false;
   }
   return {
-    ...base,
-    accepted: ok,
-    counts: ok ? 1 : 0,
+    ...base, accepted: ok, counts: ok ? 1 : 0,
     components: { 'ml-dsa-65': ok ? 'pass' : 'fail' },
-    verdict: ok ? 'valid' : 'invalid',
-    reason: ok ? undefined : 'ML_DSA_FAILED',
+    verdict: ok ? 'valid' : 'invalid', reason: ok ? undefined : 'ML_DSA_FAILED',
   };
 }
 
 export function verifyArchive(archive, records, { policy = null } = {}) {
+  let trustedPolicy;
+  try {
+    trustedPolicy = normalizeArchivePolicy(policy);
+  } catch (error) {
+    return { ok: false, verdict: 'invalid', reasons: [error.message], signatures: [], distinctSigners: 0 };
+  }
   const reasons = [];
   if (!archive || archive.v !== 1 || archive.objectType !== ARCHIVE.objectType || archive.ctx !== ARCHIVE.ctx) {
     return { ok: false, verdict: 'invalid', reasons: ['SEAL_SHAPE'], signatures: [] };
   }
-  if (!Array.isArray(records) || records.length !== archive.leafCount) {
-    reasons.push('BATCH_LENGTH_MISMATCH');
-  }
-  const embedded = (Array.isArray(records) ? records : []).map((record, index) => ({
-    index,
-    ...verifyEmbeddedEd25519(record),
-  }));
+  // Enforce the complete v1 wire-format identifiers. These fields are signed,
+  // but a valid signature must not make an unsupported format self-consistent.
+  if (
+    archive.product !== 'archive-seal'
+    || archive.suite !== ARCHIVE_SUITE
+    || archive.hash !== 'sha256'
+    || archive.leafDomain !== '00'
+    || archive.nodeDomain !== '01'
+    || archive.oddNode !== 'duplicate-last'
+    || typeof archive.batchId !== 'string'
+    || archive.batchId.length === 0
+    || typeof archive.signedAt !== 'string'
+    || archive.signedAt.length === 0
+    || !Number.isInteger(archive.leafCount)
+    || archive.leafCount < 1
+  ) reasons.push('ARCHIVE_METADATA');
+  if (!Number.isInteger(archive.threshold?.k) || archive.threshold.k !== trustedPolicy.k) reasons.push('ARCHIVE_THRESHOLD_POLICY_MISMATCH');
+  if (!Array.isArray(records) || records.length !== archive.leafCount) reasons.push('BATCH_LENGTH_MISMATCH');
+  const embedded = (Array.isArray(records) ? records : []).map((record, index) => ({ index, ...verifyEmbeddedEd25519(record) }));
   if (embedded.some((item) => !item.ok)) reasons.push('ED25519_LOG_FAILED');
   let root = null;
   if (Array.isArray(records) && records.length > 0) {
     const leaves = records.map((record) => leafHash(record));
     const leafHex = leaves.map((leaf) => leaf.toString('hex'));
-    if (!Array.isArray(archive.leafHashes) || leafHex.length !== archive.leafHashes.length || leafHex.some((hex, index) => hex !== archive.leafHashes[index])) {
-      reasons.push('MERKLE_ROOT_MISMATCH');
-    }
+    if (!Array.isArray(archive.leafHashes) || leafHex.length !== archive.leafHashes.length || leafHex.some((hex, index) => hex !== archive.leafHashes[index])) reasons.push('MERKLE_ROOT_MISMATCH');
     root = merkle(leaves).root.toString('hex');
     if (root !== archive.merkleRoot) reasons.push('MERKLE_ROOT_MISMATCH');
   } else if (!reasons.includes('BATCH_LENGTH_MISMATCH')) {
     reasons.push('EMPTY_BATCH');
   }
   const { signatures, ...body } = archive;
-  const checks = (Array.isArray(signatures) ? signatures : []).map((block) => verifyArchiveSignature(block, signedBytes(body), policy));
+  const checks = (Array.isArray(signatures) ? signatures : []).map((block) => verifyArchiveSignature(block, signedBytes(body), trustedPolicy.signers));
   if (checks.length === 0) reasons.push('NO_SIGNATURES');
   if (checks.some((check) => !check.accepted)) reasons.push('ML_DSA_FAILED');
   const people = new Map();
@@ -231,32 +231,20 @@ export function verifyArchive(archive, records, { policy = null } = {}) {
     }
     people.set(check.signerId, check.signerId);
   }
-  const k = archive.threshold?.k;
   const distinctSigners = people.size;
-  if (!Number.isInteger(k) || distinctSigners < k) reasons.push('THRESHOLD_NOT_MET');
+  if (distinctSigners < trustedPolicy.k) reasons.push('THRESHOLD_NOT_MET');
   const uniqueReasons = [...new Set(reasons)];
   const ok = uniqueReasons.length === 0;
   return {
-    ok,
-    verdict: ok ? 'valid' : 'invalid',
-    reasons: uniqueReasons,
-    reason: uniqueReasons[0],
-    merkleRoot: root,
-    distinctSigners,
-    threshold: { k: k ?? null, distinctSigners },
-    signatures: checks,
-    embedded,
+    ok, verdict: ok ? 'valid' : 'invalid', reasons: uniqueReasons, reason: uniqueReasons[0],
+    merkleRoot: root, distinctSigners,
+    threshold: { k: trustedPolicy.k, distinctSigners },
+    signatures: checks, embedded,
   };
 }
 
 export function exportArchiveKeyFile(key) {
-  return {
-    scheme: ARCHIVE_SUITE,
-    signerId: key.signerId,
-    seed: toBase64(key.seed),
-    publicKey: toBase64(key.publicKey),
-    kid: key.kid,
-  };
+  return { scheme: ARCHIVE_SUITE, signerId: key.signerId, seed: toBase64(key.seed), publicKey: toBase64(key.publicKey), kid: key.kid };
 }
 
 export function loadArchiveKeyFile(parsed) {

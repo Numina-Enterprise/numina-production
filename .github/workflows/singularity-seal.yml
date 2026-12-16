@@ -1,0 +1,100 @@
+name: Singularity Seal security and evidence
+
+on:
+  pull_request:
+    paths:
+      - "modules/singularity-seal/**"
+      - ".github/workflows/singularity-seal.yml"
+  push:
+    branches: [main]
+    paths:
+      - "modules/singularity-seal/**"
+      - ".github/workflows/singularity-seal.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+  artifact-metadata: write
+
+jobs:
+  seal-test-build-attest:
+    name: Five suites, package build, signed evidence
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout exact revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up pinned Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "26.13.0"
+          cache: npm
+          cache-dependency-path: modules/singularity-seal/package-lock.json
+
+      - name: Install locked dependencies
+        run: npm ci
+        working-directory: modules/singularity-seal
+
+      - name: Run all five test suites
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test \
+            test/composite.test.mjs \
+            test/governance.test.mjs \
+            test/archive.test.mjs \
+            test/cli.test.mjs \
+            test/vectors.test.mjs \
+            2>&1 | tee "$RUNNER_TEMP/singularity-seal-tests.tap"
+        working-directory: modules/singularity-seal
+
+      - name: Build distributable package
+        run: npm pack --pack-destination "$RUNNER_TEMP"
+        working-directory: modules/singularity-seal
+
+      - name: Create test and build evidence manifest
+        env:
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          node --input-type=module <<'NODE'
+          import { createHash } from 'node:crypto';
+          import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+          import { join } from 'node:path';
+          const root = process.env.RUNNER_TEMP;
+          const files = ['singularity-seal-tests.tap', ...readdirSync(root).filter((name) => name.startsWith('numina-singularity-seal-') && name.endsWith('.tgz'))];
+          if (files.length !== 2) throw new Error('EXPECTED_TEST_LOG_AND_ONE_PACKAGE');
+          const sha256 = (path) => createHash('sha256').update(readFileSync(join(root, path))).digest('hex');
+          const evidence = {
+            schema: 'numina.singularity-seal.ci-evidence.v1',
+            commit: process.env.COMMIT_SHA,
+            node: process.version,
+            testSuites: ['composite.test.mjs', 'governance.test.mjs', 'archive.test.mjs', 'cli.test.mjs', 'vectors.test.mjs'],
+            testLog: { path: files[0], sha256: sha256(files[0]) },
+            package: { path: files[1], sha256: sha256(files[1]) },
+            result: 'success',
+          };
+          writeFileSync(join(root, 'singularity-seal-evidence.json'), JSON.stringify(evidence, null, 2) + '\n');
+          NODE
+
+      - name: Generate GitHub-signed build provenance attestations
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            ${{ runner.temp }}/singularity-seal-tests.tap
+            ${{ runner.temp }}/numina-singularity-seal-*.tgz
+            ${{ runner.temp }}/singularity-seal-evidence.json
+
+      - name: Upload test, package, and evidence bundle
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: singularity-seal-signed-evidence
+          path: |
+            ${{ runner.temp }}/singularity-seal-tests.tap
+            ${{ runner.temp }}/numina-singularity-seal-*.tgz
+            ${{ runner.temp }}/singularity-seal-evidence.json
+          if-no-files-found: error
+          retention-days: 90
