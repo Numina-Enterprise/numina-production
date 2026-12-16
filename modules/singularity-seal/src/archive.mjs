@@ -187,6 +187,22 @@ export function verifyArchive(archive, records, { policy = null } = {}) {
   if (!archive || archive.v !== 1 || archive.objectType !== ARCHIVE.objectType || archive.ctx !== ARCHIVE.ctx) {
     return { ok: false, verdict: 'invalid', reasons: ['SEAL_SHAPE'], signatures: [] };
   }
+  // Enforce the complete v1 wire-format identifiers. These fields are signed,
+  // but a valid signature must not make an unsupported format self-consistent.
+  if (
+    archive.product !== 'archive-seal'
+    || archive.suite !== ARCHIVE_SUITE
+    || archive.hash !== 'sha256'
+    || archive.leafDomain !== '00'
+    || archive.nodeDomain !== '01'
+    || archive.oddNode !== 'duplicate-last'
+    || typeof archive.batchId !== 'string'
+    || archive.batchId.length === 0
+    || typeof archive.signedAt !== 'string'
+    || archive.signedAt.length === 0
+    || !Number.isInteger(archive.leafCount)
+    || archive.leafCount < 1
+  ) reasons.push('ARCHIVE_METADATA');
   if (!Number.isInteger(archive.threshold?.k) || archive.threshold.k !== trustedPolicy.k) reasons.push('ARCHIVE_THRESHOLD_POLICY_MISMATCH');
   if (!Array.isArray(records) || records.length !== archive.leafCount) reasons.push('BATCH_LENGTH_MISMATCH');
   const embedded = (Array.isArray(records) ? records : []).map((record, index) => ({ index, ...verifyEmbeddedEd25519(record) }));
