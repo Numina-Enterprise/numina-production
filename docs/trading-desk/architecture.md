@@ -20,13 +20,13 @@ The guide's later pages have not yet been supplied, so this implementation does 
 
 ## Trust boundaries
 
-A source timestamp and source name establish traceability fields, not source authenticity. `VERIFIED_SOURCE_PRESENT` means the required provenance fields are present and syntactically valid; it is not cryptographic source verification. Independent verifier approval is a separate required input to the risk firewall.
+A source name and timestamp establish traceability fields, not source authenticity. The research runner labels these records `SOURCE_FIELDS_PRESENT`; it does not cryptographically verify providers or data. The risk firewall therefore requires caller-supplied, independent `verifyEvidence` and `verifyVerifierApproval` functions. Without both, it rejects the proposal. Those callbacks must be backed by separately reviewed trust roots before use outside tests.
 
-No signing key, exchange credential, account identifier, provider integration, scheduler, network client, or treasury capability is included. Existing repository signing and release code is not modified.
+The risk firewall checks eligibility only. It does not submit paper orders, and a successful result is not execution authorization. No signing key, exchange credential, account identifier, provider integration, scheduler, network client, or treasury capability is included. Existing repository signing and release code is not modified.
 
 ## Execution lifecycle
 
-Collectors are supplied by an integrating caller. Importing the modules performs no I/O. The research runner gathers findings, the Lead validates delegated handoffs, and reporting produces a brief. The risk firewall can evaluate a proposal for paper-only eligibility but cannot execute it.
+Collectors are supplied by an integrating caller. Importing the modules performs no I/O. The research runner gathers findings, the Lead validates delegated handoffs, and reporting produces a brief. The risk firewall can evaluate a proposal for paper-only eligibility but cannot execute it. No scheduler is started by this package; page 3's proposed 02:00 job remains unimplemented pending an approved scheduling design.
 
 ## Validation
 
