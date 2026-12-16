@@ -28,7 +28,24 @@ An odd level duplicates the last hash. The signed header includes the ordered le
 
 The signed bytes are the ASCII prefix `ARCHIVE-SEAL-V1\n` plus the canonical JSON of the archive with `signatures` removed. ML-DSA-65 signs those bytes with FIPS 204 context `singularity/archive-seal/v1`. This is not the RFC 10073 composite. The classical signatures remain the ones already inside the logs.
 
-Each archive signature carries `signerId`, `kid` (SHA-256 of the 1,952-byte ML-DSA-65 public key), the public key, and the signature. The verifier checks `kid` against the public key. When a policy is supplied, the `signerId` and `kid` must appear in that policy.
+Each archive signature carries `signerId`, `kid` (SHA-256 of the 1,952-byte ML-DSA-65 public key), the public key, and the signature. The verifier checks `kid` against the public key and requires an independently provisioned trust policy. The policy is not read from the archive. It must have `v: 1`, `threshold: { k }`, and `signers: [{ signerId, kid, publicKey }]`. The verifier binds each signer ID to the exact public-key bytes and fingerprint in that policy; a self-presented key cannot authorize itself. Missing or malformed policy fails closed.
+
+The archive's signed `threshold.k` must exactly equal the external policy threshold. Threshold acceptance is calculated using the policy value, never the archive value. Duplicate signer IDs or key fingerprints in the policy are rejected.
+
+Example:
+
+```json
+{
+  "v": 1,
+  "threshold": { "k": 2 },
+  "signers": [
+    { "signerId": "authority", "kid": "<sha256-public-key>", "publicKey": "<base64-ml-dsa-65-public-key>" },
+    { "signerId": "guardian", "kid": "<sha256-public-key>", "publicKey": "<base64-ml-dsa-65-public-key>" }
+  ]
+}
+```
+
+Protect and distribute this policy out of band through the Numina trust/governance process. Never accept a policy supplied solely by the archive being verified.
 
 The threshold counts distinct `signerId` values. Two ML-DSA keys for the same person count as one person.
 
