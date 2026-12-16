@@ -60,12 +60,14 @@ test('archive seal round trip and batch tamper detection', () => {
 test('archive threshold counts distinct people under trusted policy', () => {
   const records = batch();
   const one = archiveKeyFromSeed({ signerId: 'ada', seed: Buffer.alloc(32, 8) });
-  const samePerson = archiveKeyFromSeed({ signerId: 'ada', seed: Buffer.alloc(32, 10) });
   const other = archiveKeyFromSeed({ signerId: 'bea', seed: Buffer.alloc(32, 12) });
-  const doubled = sealArchive(records, [one, samePerson], {
+  const doubled = sealArchive(records, [one, other], {
     batchId: 'people', signedAt: '2026-11-26T00:00:00.000Z', thresholdK: 2, deterministic: true,
   });
-  const trustedDouble = policy([one, samePerson], 2);
+  // Simulate a duplicated signature from the same trusted signer. The policy
+  // contains two distinct trusted identities, but the archive repeats one.
+  doubled.signatures[1] = structuredClone(doubled.signatures[0]);
+  const trustedDouble = policy([one, other], 2);
   const notEnough = verifyArchive(doubled, records, { policy: trustedDouble });
   assert.equal(notEnough.ok, false);
   assert.equal(notEnough.distinctSigners, 1);
