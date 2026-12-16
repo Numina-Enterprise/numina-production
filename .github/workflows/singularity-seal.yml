@@ -21,15 +21,15 @@ permissions:
 jobs:
   seal-test-build-attest:
     name: Five suites, package build, signed evidence
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout exact revision
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Set up pinned Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: "26.13.0"
           cache: npm
@@ -81,7 +81,7 @@ jobs:
           NODE
 
       - name: Generate GitHub-signed build provenance attestations
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
           subject-path: |
             ${{ runner.temp }}/singularity-seal-tests.tap
@@ -89,7 +89,7 @@ jobs:
             ${{ runner.temp }}/singularity-seal-evidence.json
 
       - name: Upload test, package, and evidence bundle
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: singularity-seal-signed-evidence
           path: |
