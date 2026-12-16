@@ -6,6 +6,8 @@
  */
 
 import { test } from 'node:test';
+import { createHash } from 'node:crypto';
+import { authorizeSourceIssuerKey, validateSourceIssuerRegistry } from '../src/issuer-registry.mjs';
 import assert from 'node:assert/strict';
 import { ml_dsa65 } from '@noble/post-quantum/ml-dsa.js';
 import { sealArchive, verifyArchive, archiveKeyFromSeed } from '../src/archive.mjs';
@@ -167,4 +169,42 @@ test('archive accepts a provenance manifest without changing it', () => {
   const bad = verifyArchive(archive, [tampered], { policy: policy([key]) });
   assert.equal(bad.ok, false);
   assert.ok(bad.reasons.includes('MERKLE_ROOT_MISMATCH'));
+});
+
+import { authorizeSourceIssuerKey, validateSourceIssuerRegistry } from '../src/issuer-registry.mjs';
+import { createHash } from 'node:crypto';
+
+test('source issuer registry binds identities, rotations, validity, and revocation', () => {
+  const raw = Buffer.alloc(32, 101);
+  const kid = createHash('sha256').update(raw).digest('hex');
+  const registry = {
+    schema: 'numina.source-issuer-registry.v1',
+    registryId: 'test-registry',
+    version: 2,
+    issuedAt: '2026-12-16T00:00:00.000Z',
+    issuers: [{
+      issuerId: 'numina-ci',
+      displayName: 'Numina CI',
+      keys: [{
+        algorithm: 'Ed25519', kid, publicKey: raw.toString('base64'),
+        status: 'active', validFrom: '2026-01-01T00:00:00.000Z',
+        validUntil: null, revokedAt: null, revocationReason: null, supersedes: null,
+      }],
+    }],
+  };
+  assert.equal(validateSourceIssuerRegistry(registry).keys.size, 1);
+  assert.equal(authorizeSourceIssuerKey(registry, {
+    keyId: kid.slice(0, 24), publicKey: raw, issuerId: 'numina-ci', signedAt: '2026-12-15T00:00:00.000Z',
+  }).authorized, true);
+  assert.equal(authorizeSourceIssuerKey(registry, {
+    keyId: kid, publicKey: raw, issuerId: 'spoofed-issuer', signedAt: '2026-12-15T00:00:00.000Z',
+  }).reason, 'ISSUER_ID_MISMATCH');
+  registry.issuers[0].keys[0].status = 'revoked';
+  registry.issuers[0].keys[0].revokedAt = '2026-12-16T00:00:00.000Z';
+  registry.issuers[0].keys[0].revocationReason = 'test compromise';
+  assert.equal(authorizeSourceIssuerKey(registry, {
+    keyId: kid, publicKey: raw, signedAt: '2026-12-15T00:00:00.000Z',
+  }).reason, 'ISSUER_KEY_REVOKED');
+  registry.issuers[0].keys[0].kid = '0'.repeat(64);
+  assert.throws(() => validateSourceIssuerRegistry(registry), /ISSUER_REGISTRY_KID_MISMATCH/);
 });
