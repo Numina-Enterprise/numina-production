@@ -2,6 +2,20 @@
 
 # NUMINA
 
+## Numina 5 status, December 18, 2026
+
+Everything maintained in this repository is aligned to **Numina 5**, application version **5.0.0**. Historical records, frozen cores, compatibility routes, and signed evidence retain their original version identities and are not relabeled.
+
+Verified December 18, 2026:
+
+- Production website https://numinalabs.xyz is live on website version v312, gate 18/18. Homepage, `/status`, `/frontier`, the 13 rebuilt business tool routes, `tools.js`, and `tools.css` returned HTTP 200.
+- GitHub `main` head is `6bafb7a7`, PR 233 merged, Sightline calibration proofs. Lean source is proof code, not website runtime content, so that merge alone is not a website deployment claim.
+- PR 232, recorded-information provenance, remains open at `12ac85a7` pending CI verification or owner override naming that PR and SHA.
+- Lean evidence: 277 machine-checked theorem declarations attributed to Samuel J. Kott, Founder, CEO, and Principal Investigator, SK Consulting LLC dba Numina Labs. Public MIT benchmark: https://github.com/skott34-dot/Numina-lean-ai-benchmark
+- Honest limits: 0 owned LLMs, PairLink TRL 2 to 3 not fielded, CNSA 2.0 algorithm-aligned and tested not validated or compliant, no defense contract, award, revenue, clearance, or fielded system claimed. SAM All Awards Active, UEI M9CAADYS7FT6, renewal December 15, 2027.
+- Local canonical history and GitHub `main` remain divergent. Do not force-push or reset either side. Changes land through reviewed branches and read-back verification.
+
+
 ## Singular identity
 
 NUMINA is the single Numina-native identity across repository, host, source, authority, evidence, provenance, runtime, deployment, treasury, provider, receipts, settlement and release state. These roles remain separate in function while sharing one identity. Their role-separated, singular NUMINA identity layer is the factual transport and verification channel. Version numbers, commit SHAs and external service names are substrate metadata observed through that channel; they do not create additional Numina identities.
